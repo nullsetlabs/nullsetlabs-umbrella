@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nullsetlabs.org/">
 <meta property="og:title" content="Null Set Labs">
-<meta property="og:description" content="A youth-led research lab publishing software and data analyses in robotics and in food systems and access.">
+<meta property="og:description" content="A youth-led research lab publishing software and data analyses in robotics and automation, and in food systems and access.">
 <meta property="og:image" content="https://nullsetlabs.org/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,14 +27,14 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Null Set Labs">
-<meta name="twitter:description" content="A youth-led research lab publishing software and data analyses in robotics and in food systems and access.">
+<meta name="twitter:description" content="A youth-led research lab publishing software and data analyses in robotics and automation, and in food systems and access.">
 <meta name="twitter:image" content="https://nullsetlabs.org/og-preview.png">
 
 <!-- General Meta -->
-<meta name="description" content="Null Set Labs is a youth-led research lab publishing software and data analyses in robotics and in food systems and access: the VEX Visualizer, LEAF-Link, the Pantry Dashboard and NutriScan.">
+<meta name="description" content="Null Set Labs is a youth-led research lab publishing software and data analyses in robotics and automation, and in food systems and access: the VEX Visualizer, LEAF-Link, the Pantry Dashboard and NutriScan.">
 <meta name="author" content="Arjun">
 <link rel="canonical" href="https://nullsetlabs.org/">
-<meta name="keywords" content="Null Set Labs, youth-led research, open tools, robotics research, food systems research, VEX Visualizer, NutriScan, Pantry Dashboard, Arjun, public good research">
+<meta name="keywords" content="Null Set Labs, youth-led research, open tools, robotics and automation research, food systems research, VEX Visualizer, NutriScan, Pantry Dashboard, Arjun, public good research">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f4f1ea">
 
@@ -50,7 +50,7 @@
   "@type": "Organization",
   "name": "Null Set Labs",
   "alternateName": "Null Set Labs Research",
-  "description": "A youth-led research lab building open tools across robotics, food systems and access, and related research.",
+  "description": "A youth-led research lab building open tools across robotics and automation, food systems and access, and related research.",
   "url": "https://nullsetlabs.org/",
   "logo": "https://nullsetlabs.org/og-preview.png",
   "founder": { "@type": "Person", "name": "Arjun" },
@@ -115,17 +115,8 @@
   .nav-links a.nav-vex { color: var(--accent); border: 1px solid var(--accent-border); background: var(--accent-soft); border-radius: 999px; padding: 6px 14px; font-weight: 500; white-space: nowrap; }
   .nav-links a.nav-vex:hover { background: var(--accent); color: var(--bg); }
 
-  /* Page layout: project list on the left, main column in the middle, live data and updates on the right.
-     Phones and tablets get one column in this order: intro, projects, live data and updates, the rest. */
-  .layout { max-width: 720px; margin: 0 auto; padding: 0 24px;
-    display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px;
-    grid-template-areas: "hero" "index" "side" "research" "status" "about"; }
-  .hero { grid-area: hero; }
-  .index { grid-area: index; }
-  .side { grid-area: side; }
-  #research { grid-area: research; }
-  #status { grid-area: status; }
-  #about { grid-area: about; }
+  /* Page layout: one column in this order on every screen: intro, research areas with their projects, updates, about. */
+  .layout { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* Hero */
   .hero { padding: 56px 0 44px; text-align: center; }
@@ -170,20 +161,26 @@
   .chip-archive { --c: var(--soon); }
   .chip-done { --c: var(--accent-bright); }
 
-  /* Project list */
-  .index { margin-bottom: 20px; }
-  .group + .group { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-  .group-head { display: flex; align-items: center; gap: 10px; padding: 6px 8px; min-height: 36px;
-    border-radius: 10px; color: var(--gc); font-weight: 600; font-size: 13px;
-    letter-spacing: 0.4px; transition: background 0.2s; }
-  .group-head:hover { background: var(--gsoft); }
-  .group-head svg { width: 18px; height: 18px; flex-shrink: 0; }
-  .group-name { font: inherit; }
-  .group-head .go { margin-left: auto; width: 15px; height: 15px; color: var(--text-dim); transition: transform 0.2s, color 0.2s; }
-  .group-head:hover .go { transform: translateX(2px); }
-  .group-head:hover .go { color: var(--gc); }
-  .g-robo { --gc: var(--robo); --gsoft: var(--robo-soft); --gborder: var(--robo-border); }
-  .g-food { --gc: var(--food); --gsoft: var(--food-soft); --gborder: var(--food-border); }
+  /* Research areas: one card per area, with its projects grouped inside it */
+  .area-list { display: grid; gap: 24px; }
+  .area { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 1fr); }
+  .area.robo { --gc: var(--robo); --gsoft: var(--robo-soft); --gborder: var(--robo-border); }
+  .area.food { --gc: var(--food); --gsoft: var(--food-soft); --gborder: var(--food-border); }
+  .area-main { padding: 22px 16px 18px; }
+  .area-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 0 6px; }
+  .area-icon { width: 28px; height: 28px; color: var(--gc); flex-shrink: 0; }
+  .area-name { font-family: 'Newsreader', serif; font-weight: 500; font-size: 26px; letter-spacing: -0.3px; line-height: 1.15; color: var(--text); }
+  .area-site { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: var(--gc); }
+  .area-site svg { width: 13px; height: 13px; transition: transform 0.2s; }
+  .area-site:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .area-site:hover svg { transform: translateX(2px); }
+  .area-scope { font-size: 15px; color: var(--text-dim); line-height: 1.55; margin: 4px 6px 18px; max-width: 62ch; }
+  .sub + .sub { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .sub-name { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--text-dim); margin: 0 7px 6px; }
+  .area .project-figure { border-bottom: 0; border-top: 1px solid var(--border); }
   .items { display: grid; gap: 2px; margin-top: 2px; }
   .pi { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start;
     padding: 7px 7px; border-radius: 10px; border: 1px solid transparent; transition: background 0.2s, border-color 0.2s; }
@@ -193,7 +190,9 @@
   .pi-icon svg { width: 17px; height: 17px; }
   .pi-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
   .pi-name { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
-  .pi-desc { display: block; font-size: 12.5px; color: var(--text-dim); line-height: 1.4; margin-top: 1px; }
+  .pi-desc { display: block; font-size: 13.5px; color: var(--text-dim); line-height: 1.4; margin-top: 1px; }
+  .pi-meta { display: block; font-size: 12px; color: var(--text-dimmer); line-height: 1.45; margin-top: 3px; }
+  .pi-static:hover { background: transparent; border-color: transparent; }
   .feature { background: var(--gsoft); border: 1px solid var(--gborder); border-radius: 12px; padding-bottom: 8px; margin-bottom: 4px; }
   .feature .pi:hover { background: transparent; border-color: transparent; }
   .feature .pi:hover .pi-name { color: var(--gc); }
@@ -204,35 +203,26 @@
     background: color-mix(in srgb, var(--c) 9%, var(--surface)); transition: background 0.2s; }
   .tabs a::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
   .tabs a:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
-  .index-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; padding: 8px 8px 0;
-    border-top: 1px solid var(--border); font-size: 13px; color: var(--text-dim); }
-  .index-foot a { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 44px; transition: color 0.2s; }
-  .index-foot a:hover { color: var(--accent); }
-
-  /* Right-hand column: live season data and dated updates */
-  .side { display: grid; gap: 16px; margin-bottom: 20px; }
-  .live-head { display: flex; align-items: center; gap: 9px; margin: 0 4px 4px; }
+  /* Current season numbers inside the VEX Visualizer entry, read from the visualizer's published data */
+  .live-box { margin: 10px 8px 0; padding-top: 10px; border-top: 1px solid var(--gborder); }
+  .live-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; margin: 0 2px 8px;
+    font-size: 13px; font-weight: 600; color: var(--text); }
   .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px rgba(26, 115, 64, 0.14); flex-shrink: 0; }
-  .live-sub { margin: 0 4px 10px; font-size: 13px; color: var(--text-dim); line-height: 1.45; }
-  .live-sub strong { color: var(--text); font-weight: 600; }
-  .live-event { margin: 0 0 10px; padding: 9px 11px; border-radius: 10px;
+  .live-box-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .live-event { margin: 0; padding: 9px 11px; border-radius: 10px;
     background: rgba(143, 90, 6, 0.06); border: 1px solid rgba(143, 90, 6, 0.24); font-size: 13px; line-height: 1.4; }
   .live-event-k { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600;
     letter-spacing: 0.8px; text-transform: uppercase; color: var(--v-sig); margin-bottom: 4px; }
   .live-event a { color: var(--text); font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .live-event a:hover { color: var(--v-sig); }
   .live-event-when { display: block; color: var(--text-dim); font-size: 12px; margin-top: 3px; }
-  .live-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
+  .live-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
   .live-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 8px 8px; border-top: 2px solid var(--c); }
   .live-stats dd { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 500; color: var(--text); line-height: 1.1; white-space: nowrap; }
   .live-stats dd small { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-dim); font-weight: 500; }
   .live-stats dt { font-size: 11px; color: var(--text-dim); line-height: 1.3; margin-top: 3px; }
-  .live-updated { margin: 0 4px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); }
-  .live-cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 999px;
-    background: var(--accent); color: var(--bg); font-size: 14px; font-weight: 600; transition: filter 0.2s; }
-  .live-cta:hover { filter: brightness(1.08); }
-  .live-cta svg { width: 14px; height: 14px; }
-  .updates-list { display: grid; gap: 2px; }
+  .live-updated { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: var(--text-dim); }
+  .updates-list { display: grid; gap: 2px; max-width: 760px; }
   .updates-list a { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; padding: 6px 6px;
     border-radius: 10px; font-size: 13px; line-height: 1.45; color: var(--text); transition: background 0.2s; }
   .updates-list a > span::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--uc); margin-right: 7px; vertical-align: 1px; }
@@ -249,30 +239,6 @@
     font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.5px;
     color: var(--text); margin-bottom: 32px; line-height: 1.15; }
 
-  /* Research area cards */
-  .pillars { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  .pillar-card { --pc: var(--accent); background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; transition: all 0.25s ease;
-    display: flex; flex-direction: column; overflow: hidden; position: relative; }
-  .pillar-card.robo { --pc: var(--robo); --pborder: var(--robo-border); }
-  .pillar-card.food { --pc: var(--food); --pborder: var(--food-border); }
-  .pillar-card:hover { border-color: var(--pborder); background: var(--surface-2); transform: translateY(-2px); }
-  .pillar-content { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-  .pillar-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
-  .pillar-icon { width: 28px; height: 28px; color: var(--pc); flex-shrink: 0; display: block; }
-  .pillar-name { font-family: 'Newsreader', serif; font-weight: 500;
-    font-size: 23px; color: var(--text); letter-spacing: -0.2px; line-height: 1.2; }
-  .pillar-subtitle { font-size: 15px; color: var(--text-dim); line-height: 1.55; margin-bottom: 16px; }
-  .pillar-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .pillar-chip { display: inline-block; padding: 4px 10px; border-radius: 999px;
-    background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--text-dim);
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
-    letter-spacing: 0.4px; border: 1px solid var(--pborder); }
-  .pillar-link { margin-top: auto; color: var(--pc);
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
-    letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
-  .pillar-link::after { content: '\2192'; margin-left: 8px; font-family: 'Inter', sans-serif; }
-
 
   /* About */
   .about-card { background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
@@ -283,13 +249,6 @@
   .about-body p { margin-bottom: 20px; }
   .about-body p:last-child { margin-bottom: 0; }
   .about-body strong { font-weight: 600; color: var(--accent-bright); }
-  .about-areas { padding: 0; margin: 20px 0; }
-  .about-areas li { position: relative; padding-left: 24px; margin-bottom: 18px;
-    line-height: 1.55; font-family: 'Newsreader', serif; font-size: 18px; color: var(--text); }
-  .about-areas li::before { content: ''; position: absolute; left: 4px; top: 0.72em;
-    width: 10px; height: 1px; background: var(--accent); }
-  .about-areas li:last-child { margin-bottom: 0; }
-  .about-areas strong { color: var(--accent-bright); font-weight: 600; }
   .about-arjun { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
   .about-arjun-label { font-family: 'JetBrains Mono', monospace; font-size: 11px;
     letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
@@ -314,36 +273,22 @@
     border-top: 1px solid var(--border); display: flex; justify-content: space-between;
     align-items: center; font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
 
-  .pillar-card .project-figure { padding: 16px 18px 12px; }
-  .pillar-card:hover { box-shadow: 0 1px 2px rgba(26, 26, 34, 0.04), 0 14px 32px -18px rgba(26, 26, 34, 0.28); }
-  .status-table tr.group th { color: var(--pc, var(--accent)); }
-  .status-table tbody.robo { --pc: var(--robo); }
-  .status-table tbody.food { --pc: var(--food); }
   .about-body a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-border); text-underline-offset: 3px; }
 
   .footer-bottom-right { display: flex; gap: 16px; }
 
-  /* Tablet: two columns inside the main column */
+  /* Tablet and up: the season numbers sit beside the next signature event */
   @media (min-width: 700px) {
-    .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .live-box-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: stretch; }
+    .live-box-inner .live-event[hidden] + .live-stats { grid-column: 1 / -1; }
+    .area-main { padding: 24px 20px 20px; }
   }
 
-  /* Laptop: project list becomes a sticky left column */
-  @media (min-width: 1000px) {
-    .layout { max-width: 1440px; grid-template-columns: 292px minmax(0, 1fr);
-      grid-template-areas: "index hero" "index side" "index research" "index status" "index about"; }
-    .index { position: sticky; top: calc(var(--nav-h) + 20px); align-self: start; margin: 24px 0 24px;
-      max-height: calc(100vh - var(--nav-h) - 40px); overflow-y: auto; scrollbar-width: thin; }
-    .nav-links a.nav-projects { display: none; }
-  }
-
-  /* Wide desktop: live data and updates move to a sticky right column */
-  @media (min-width: 1320px) {
-    .layout { grid-template-columns: 292px minmax(0, 1fr) 284px;
-      grid-template-areas: "index hero side" "index research side" "index status side" "index about side"; }
-    .side { grid-template-columns: minmax(0, 1fr); position: sticky; top: calc(var(--nav-h) + 20px); align-self: start;
-      margin: 24px 0; max-height: calc(100vh - var(--nav-h) - 40px); overflow-y: auto; scrollbar-width: thin; }
+  /* Laptop: the figure moves to a right-hand column inside each area card */
+  @media (min-width: 960px) {
+    .area { grid-template-columns: minmax(0, 1fr) 360px; }
+    .area .project-figure { grid-column: 2; grid-row: 1; border-top: 0; border-left: 1px solid var(--border);
+      padding: 26px 22px 18px; }
     .hero { padding-top: 72px; }
   }
 
@@ -361,16 +306,13 @@
     .pi { min-height: 48px; }
     .tabs a { min-height: 44px; padding: 6px 12px; font-size: 13px; }
     .tabs { margin-left: 8px; }
-    .group-head { min-height: 44px; }
-    .index-foot a { min-height: 44px; }
     .updates-list a { min-height: 48px; }
+    .area-name { font-size: 23px; }
+    .area-site { margin-left: 0; width: 100%; min-height: 44px; }
     .block { padding: 44px 0; }
     .about-card { padding: 28px 20px; }
     .about-body { font-size: 17px; }
-    .about-areas li, .about-arjun-body { font-size: 17px; }
-    .pillar-content { padding: 18px 18px 20px; }
-    .pillar-name { font-size: 21px; }
-    .pillar-link { min-height: 44px; display: inline-flex; align-items: center; }
+    .about-arjun-body { font-size: 17px; }
     .footer-inner { grid-template-columns: 1fr; gap: 28px; }
     .footer-col li { font-size: 15px; margin-bottom: 4px; }
     .footer-col li a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 6px 0; }
@@ -402,7 +344,6 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .hero-glyph { animation: none; }
-    .pillar-card:hover { transform: none; }
   }
 
   /* Figures, key facts, status table and motion (design pass, November 2026) */
@@ -434,36 +375,6 @@
   }
   .pill-archive { background: rgba(106, 103, 94, 0.12); color: var(--text-dim); }
   .pill-archive::before { background: var(--text-dimmer); }
-  .status-table {
-    width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
-  }
-  .status-table th {
-    text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
-    letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
-    padding: 12px 16px; border-bottom: 1px solid var(--border-strong); background: var(--surface-2);
-  }
-  .status-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.45; color: var(--text-dim); }
-  .status-table tr:last-child td { border-bottom: 0; }
-  .status-table td:first-child { color: var(--text); font-weight: 500; width: 30%; min-width: 170px; }
-  .status-table .st-chip { margin-top: 7px; }
-  .status-table a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-border); text-underline-offset: 3px; }
-  .status-table a:hover { text-decoration-color: var(--accent); }
-  .status-table tr.group th { background: transparent; color: var(--accent); border-bottom: 1px solid var(--border); padding: 14px 16px 8px; }
-  .status-table tbody + tbody tr.group th { border-top: 1px solid var(--border-strong); }
-  .status-wrap { container: status / inline-size; }
-  @container status (max-width: 640px) {
-    .status-table thead { display: none; }
-    .status-table, .status-table tbody, .status-table tr, .status-table td { display: block; width: 100%; }
-    .status-table tr { padding: 14px 16px; border-bottom: 1px solid var(--border); }
-    .status-table tr:last-child { border-bottom: 0; }
-    .status-table td { padding: 3px 0; border: 0; white-space: normal; }
-    .status-table td:first-child { font-size: 16px; padding-bottom: 6px; }
-    .status-table td[data-label]::before {
-      content: attr(data-label) '  '; font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-dimmer);
-    }
-  }
   /* Motion is opt-in: without script, or with reduced motion requested, everything is shown at once. */
   @media (prefers-reduced-motion: no-preference) {
     .motion .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.2, .65, .2, 1), transform 0.7s cubic-bezier(.2, .65, .2, 1); }
@@ -502,8 +413,8 @@
     </a>
     <div class="nav-links">
       <a href="https://vex.nullsetlabs.org/visualizer/" class="nav-vex">VEX Visualizer</a>
-      <a href="#projects" class="nav-projects">Projects</a>
-      <a href="#research" class="nav-hide-sm">Research</a>
+      <a href="#research">Research</a>
+      <a href="#updates" class="nav-hide-sm">Updates</a>
       <a href="#about" class="nav-hide-sm">About</a>
       <a href="mailto:research@nullsetlabs.org" class="nav-hide-sm">Contact</a>
     </div>
@@ -525,7 +436,7 @@
       <line x1="42" y1="158" x2="158" y2="42" stroke="url(#heroSlashGradient)" stroke-width="9" stroke-linecap="round"/>
     </svg>
     <h1>Null Set Labs</h1>
-    <p class="hero-tagline-primary">A youth-led research lab. Software and data analysis in robotics and in food systems and access.</p>
+    <p class="hero-tagline-primary">A youth-led research lab. Software and data analysis in robotics and automation, and in food systems and access.</p>
     <p class="hero-tagline-secondary"><span class="nw">First principles</span> <span class="sep">&middot;</span> <span class="nw">Open tools</span> <span class="sep">&middot;</span> <span class="nw">Public good</span></p>
     <div class="hero-ctas">
       <a href="https://vex.nullsetlabs.org/visualizer/" class="hero-cta hero-cta-primary">
@@ -543,250 +454,177 @@
     </div>
   </header>
 
-  <!-- Project list. To add a project: copy one <li> in the right group and change the link, icon, name, status and description. -->
-  <nav class="index panel" id="projects" aria-labelledby="projects-title">
-    <div class="panel-head">
-      <h2 class="panel-title" id="projects-title">Projects</h2>
-    </div>
-
-    <div class="group g-robo">
-      <a class="group-head" href="https://robotics.nullsetlabs.org/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <h3 class="group-name">Robotics</h3>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-      <ul class="items">
-        <li class="feature">
-          <a class="pi" href="https://vex.nullsetlabs.org/visualizer/">
-            <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7.5 16v-4M12 16V8M16.5 16v-6"/></svg></span>
-            <span>
-              <span class="pi-top"><span class="pi-name">VEX Visualizer</span><span class="chip chip-live">Live</span></span>
-              <span class="pi-desc">2026-2027 season tracker</span>
-            </span>
-          </a>
-          <ul class="tabs" aria-label="VEX Visualizer sections">
-            <li><a href="https://vex.nullsetlabs.org/visualizer/#teams" style="--c: var(--v-teams)">Teams</a></li>
-            <li><a href="https://vex.nullsetlabs.org/visualizer/#skills" style="--c: var(--v-skills)">Skills</a></li>
-            <li><a href="https://vex.nullsetlabs.org/visualizer/#events" style="--c: var(--v-events)">Events</a></li>
-            <li><a href="https://vex.nullsetlabs.org/visualizer/#signature" style="--c: var(--v-sig)">Signature events</a></li>
-            <li><a href="https://vex.nullsetlabs.org/visualizer/#worlds" style="--c: var(--v-worlds)">Road to Worlds</a></li>
-            <li><a href="https://vex.nullsetlabs.org/visualizer/#override" style="--c: var(--v-game)">Override game</a></li>
-          </ul>
-        </li>
-        <li>
-          <a class="pi" href="https://vex.nullsetlabs.org/">
-            <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
-            <span>
-              <span class="pi-top"><span class="pi-name">VEX hub</span><span class="chip chip-live">Live</span></span>
-              <span class="pi-desc">All VEX tools on one page</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="pi" href="https://vex.nullsetlabs.org/visualizer/worlds-2026/">
-            <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span>
-            <span>
-              <span class="pi-top"><span class="pi-name">Worlds 2026</span><span class="chip chip-archive">Archive</span></span>
-              <span class="pi-desc">Last season's dashboard</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="pi" href="https://robotics.nullsetlabs.org/leaf-link/">
-            <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 14c0-3 2.5-5 6.5-5 0 3-2.5 5-6.5 5z"/></svg></span>
-            <span>
-              <span class="pi-top"><span class="pi-name">LEAF-Link</span><span class="chip chip-done">Completed</span></span>
-              <span class="pi-desc">Lunar plant-stress study</span>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="group g-food">
-      <a class="group-head" href="https://food.nullsetlabs.org/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.5c1 1.5.5 7-3 11.5c-2.5 3.2-6.4 4-7.2 4.9"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
-        <h3 class="group-name">Food Systems and Access</h3>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-      <ul class="items">
-        <li>
-          <a class="pi" href="https://nullsetlabs.org/foodbank-dashboard/">
-            <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
-            <span>
-              <span class="pi-top"><span class="pi-name">Pantry Dashboard</span><span class="chip chip-live">Live</span></span>
-              <span class="pi-desc">Charts from food bank records</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="pi" href="https://food.nullsetlabs.org/nutriscan/">
-            <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5c-1.6-1.3-4.2-1.4-5.8.2-2 2-1.6 6 .3 9 1.4 2.3 3.2 3.9 5.5 2.8 2.3 1.1 4.1-.5 5.5-2.8 1.9-3 2.3-7 .3-9-1.6-1.6-4.2-1.5-5.8-.2z"/><path d="M12 7.5c0-2 .9-3.6 2.8-4.5"/></svg></span>
-            <span>
-              <span class="pi-top"><span class="pi-name">NutriScan</span><span class="chip chip-prep">In Preparation</span></span>
-              <span class="pi-desc">Nutrition quality ratings</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="pi" href="https://food.nullsetlabs.org/community-food-bank/">
-            <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
-            <span>
-              <span class="pi-top"><span class="pi-name">Food Bank Efficiency</span><span class="chip chip-prep">In Preparation</span></span>
-              <span class="pi-desc">Food bank operations research</span>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="index-foot">
-      <a href="#about">About the lab</a>
-      <a href="mailto:research@nullsetlabs.org">Contact</a>
-      <a href="https://github.com/nullsetlabs">GitHub</a>
-    </div>
-  </nav>
-
-  <aside class="side" aria-label="Live season data and updates">
-    <section class="panel" aria-labelledby="live-title">
-      <div class="live-head">
-        <span class="live-dot" aria-hidden="true"></span>
-        <h2 class="panel-title" id="live-title">Current season</h2>
-      </div>
-      <p class="live-sub"><strong>VEX V5 Robotics Competition, <span class="nw">2026-2027</span>.</strong> Results from official VEX Events data.</p>
-      <div id="live-data" hidden>
-        <p class="live-event" id="live-event" hidden>
-          <span class="live-event-k" id="live-event-k">Next signature event</span>
-          <a id="live-event-link" href="https://vex.nullsetlabs.org/visualizer/#signature"></a>
-          <span class="live-event-when" id="live-event-when"></span>
-        </p>
-        <dl class="live-stats">
-          <div style="--c: var(--v-events)"><dt>Events held</dt><dd id="ls-held"></dd></div>
-          <div style="--c: var(--v-teams)"><dt>Teams with results</dt><dd id="ls-teams"></dd></div>
-          <div style="--c: var(--v-sig)"><dt>Signature events held</dt><dd id="ls-sig"></dd></div>
-        </dl>
-        <p class="live-updated" id="ls-updated"></p>
-      </div>
-      <a class="live-cta" href="https://vex.nullsetlabs.org/visualizer/">
-        Open the season tracker
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </section>
-
-    <!-- Updates: newest first, one line each, dated by month. -->
-    <section class="panel" aria-labelledby="updates-title">
-      <div class="panel-head">
-        <h2 class="panel-title" id="updates-title">Updates</h2>
-      </div>
-      <ol class="updates-list">
-        <li><a href="https://robotics.nullsetlabs.org/leaf-link/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">LEAF-Link concept study completed; results and code published<span class="sr-only"> (Robotics)</span></span></a></li>
-        <li><a href="https://vex.nullsetlabs.org/visualizer/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">VEX Visualizer switched to the <span class="nw">2026-2027</span> Override season<span class="sr-only"> (Robotics)</span></span></a></li>
-        <li><a href="https://vex.nullsetlabs.org/visualizer/worlds-2026/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">Worlds 2026 dashboard kept as an archive<span class="sr-only"> (Robotics)</span></span></a></li>
-        <li><a href="https://nullsetlabs.org/foodbank-dashboard/"><time datetime="2026-05">May 2026</time><span class="u-food">Pantry Dashboard released<span class="sr-only"> (Food Systems and Access)</span></span></a></li>
-        <li><a href="https://food.nullsetlabs.org/"><time datetime="2026-05">May 2026</time><span class="u-food">NutriScan and Food Bank Efficiency project pages published<span class="sr-only"> (Food Systems and Access)</span></span></a></li>
-      </ol>
-    </section>
-  </aside>
-
-  <section id="research" class="block reveal">
-    <div class="section-label">Overview</div>
+  <!-- Research areas. To add a project: copy one <li> in the right group and change the link, icon, name, status, description and data line. -->
+  <section id="research" class="block">
+    <div class="section-label">Research</div>
     <h2 class="section-title">Research areas</h2>
-    <div class="pillars">
+    <div class="area-list">
 
-      <a class="pillar-card robo" href="https://robotics.nullsetlabs.org/">
+      <article class="area robo reveal" aria-labelledby="area-robo">
+        <div class="area-main">
+          <div class="area-head">
+            <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <h3 class="area-name" id="area-robo">Robotics and Automation</h3>
+            <a class="area-site" href="https://robotics.nullsetlabs.org/">robotics.nullsetlabs.org <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+          <p class="area-scope">Software and data analysis for competition robotics, and research on robot sensor data and control.</p>
+
+          <div class="sub">
+            <h4 class="sub-name">Competition robotics</h4>
+            <ul class="items">
+              <li class="feature">
+            <a class="pi" href="https://vex.nullsetlabs.org/visualizer/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7.5 16v-4M12 16V8M16.5 16v-6"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">VEX Visualizer</span><span class="chip chip-live">Live</span></span>
+                <span class="pi-desc">Season tracker for the 2026-2027 VEX V5 Robotics Competition</span>
+                <span class="pi-meta">Official VEX Events data. Signature events update every 30 minutes while they run; other events on Mondays and Thursdays.</span>
+              </span>
+            </a>
+            <ul class="tabs" aria-label="VEX Visualizer sections">
+              <li><a href="https://vex.nullsetlabs.org/visualizer/#teams" style="--c: var(--v-teams)">Teams</a></li>
+              <li><a href="https://vex.nullsetlabs.org/visualizer/#skills" style="--c: var(--v-skills)">Skills</a></li>
+              <li><a href="https://vex.nullsetlabs.org/visualizer/#events" style="--c: var(--v-events)">Events</a></li>
+              <li><a href="https://vex.nullsetlabs.org/visualizer/#signature" style="--c: var(--v-sig)">Signature events</a></li>
+              <li><a href="https://vex.nullsetlabs.org/visualizer/#worlds" style="--c: var(--v-worlds)">Road to Worlds</a></li>
+              <li><a href="https://vex.nullsetlabs.org/visualizer/#override" style="--c: var(--v-game)">Override game</a></li>
+            </ul>
+                <div class="live-box" id="live-data" hidden>
+                  <p class="live-head"><span class="live-dot" aria-hidden="true"></span>Current season <span class="live-updated" id="ls-updated"></span></p>
+                  <div class="live-box-inner">
+                    <p class="live-event" id="live-event" hidden>
+                      <span class="live-event-k" id="live-event-k">Next signature event</span>
+                      <a id="live-event-link" href="https://vex.nullsetlabs.org/visualizer/#signature"></a>
+                      <span class="live-event-when" id="live-event-when"></span>
+                    </p>
+                    <dl class="live-stats">
+                      <div style="--c: var(--v-events)"><dt>Events held</dt><dd id="ls-held"></dd></div>
+                      <div style="--c: var(--v-teams)"><dt>Teams with results</dt><dd id="ls-teams"></dd></div>
+                      <div style="--c: var(--v-sig)"><dt>Signature events held</dt><dd id="ls-sig"></dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </li>
+              <li>
+            <a class="pi" href="https://vex.nullsetlabs.org/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">VEX hub</span><span class="chip chip-live">Live</span></span>
+                <span class="pi-desc">All VEX tools on one page</span>
+              </span>
+            </a>
+              </li>
+              <li>
+            <a class="pi" href="https://vex.nullsetlabs.org/visualizer/worlds-2026/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">Worlds 2026</span><span class="chip chip-archive">Archive</span></span>
+                <span class="pi-desc">Dashboard from the 2026 VEX World Championship</span>
+                <span class="pi-meta">866 high school teams. Kept as an archive since October 2026.</span>
+              </span>
+            </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sub">
+            <h4 class="sub-name">Sensing, control and data analysis</h4>
+            <ul class="items">
+              <li>
+            <a class="pi" href="https://robotics.nullsetlabs.org/leaf-link/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 14c0-3 2.5-5 6.5-5 0 3-2.5 5-6.5 5z"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">LEAF-Link</span><span class="chip chip-done">Completed</span></span>
+                <span class="pi-desc">Concept study on spaceflight plant data for NASA's LEAF lunar payload</span>
+                <span class="pi-meta">NASA OSDR study OSD-37 and a growth-chamber control simulation. v1.1, October 3, 2026; analysis code published.</span>
+              </span>
+            </a>
+              </li>
+              <li>
+            <div class="pi pi-static">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M21 12h-4M7 12H3M12 7V3M12 21v-4"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">Robot localization measurement study</span><span class="chip chip-prep">In Preparation</span></span>
+                <span class="pi-desc">Camera range and bearing measurements after calibration, compared with the pose reference, in the UTIAS Multi-Robot Cooperative Localization and Mapping dataset (MR.CLAM)</span>
+                <span class="pi-meta">Public dataset: five camera-equipped robots, nine recordings. Write-up in preparation.</span>
+              </span>
+            </div>
+              </li>
+            </ul>
+          </div>
+        </div>
         <figure class="project-figure">
           <svg class="fig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatter plot of 856 Worlds 2026 high school teams: TrueSkill rating against match win rate; the two rise together." font-family="JetBrains Mono, ui-monospace, monospace"><line x1="34" y1="146" x2="310" y2="146" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="149" text-anchor="end" font-size="9.5" fill="#55534c">0%</text><line x1="34" y1="112.5" x2="310" y2="112.5" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="115.5" text-anchor="end" font-size="9.5" fill="#55534c">25%</text><line x1="34" y1="79" x2="310" y2="79" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="82" text-anchor="end" font-size="9.5" fill="#55534c">50%</text><line x1="34" y1="45.5" x2="310" y2="45.5" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="48.5" text-anchor="end" font-size="9.5" fill="#55534c">75%</text><line x1="34" y1="12" x2="310" y2="12" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="15" text-anchor="end" font-size="9.5" fill="#55534c">100%</text><text x="34" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">10</text><text x="103" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">15</text><text x="172" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">20</text><text x="241" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">25</text><text x="310" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">30</text><line x1="34" y1="146" x2="310" y2="146" stroke="#cfc6b2" stroke-width="1"/><text x="172.0" y="172" text-anchor="middle" font-size="9.5" fill="#55534c">TrueSkill rating</text><text x="9" y="79.0" transform="rotate(-90 9 79.0)" text-anchor="middle" font-size="9.5" fill="#55534c">Match win rate</text><path class="pts" d="M301.7 23.1h0M296.2 36.7h0M289.3 28.6h0M282.4 18.4h0M282.4 27.4h0M279.6 37.9h0M275.5 42.6h0M275.5 25h0M272.7 33.8h0M271.4 40h0M268.6 46.2h0M267.2 30.2h0M265.8 40.1h0M264.5 38.3h0M263.1 38h0M261.7 34.9h0M257.6 31.6h0M254.8 35.5h0M254.8 43.2h0M253.4 48.3h0M253.4 34h0M250.7 45.8h0M249.3 59.2h0M247.9 24.5h0M246.5 55.5h0M246.5 44.2h0M243.8 38.8h0M243.8 56h0M243.8 41.3h0M243.8 52.1h0M242.4 58.4h0M241 53.9h0M239.6 55h0M239.6 59.6h0M238.2 39.5h0M238.2 57.8h0M236.9 52.6h0M235.5 51.9h0M235.5 55h0M234.1 51.3h0M232.7 55.8h0M232.7 36.3h0M230 32.2h0M227.2 44.4h0M225.8 29.2h0M223.1 46.2h0M221.7 56.1h0M221.7 44.2h0M220.3 65.2h0M218.9 45.5h0M218.9 51.8h0M214.8 49.3h0M214.8 53.8h0M214.8 55h0M214.8 59.8h0M214.8 69.1h0M213.4 64h0M213.4 57.7h0M209.3 53h0M207.9 60.4h0M207.9 72.7h0M206.5 57.7h0M205.1 66.4h0M201 54.6h0M199.6 60.8h0M199.6 58.9h0M195.5 79h0M195.5 65.2h0M195.5 45.5h0M195.5 69.8h0M191.3 73.4h0M191.3 67.6h0M187.2 65.6h0M187.2 72h0M185.8 61.8h0M184.4 68.4h0M184.4 64h0M181.7 96.6h0M181.7 49.5h0M177.5 91.6h0M177.5 34.4h0M166.5 79h0M165.1 84.4h0M163.7 67.6h0M152.7 101.4h0M132 116.4h0M86.4 71.5h0M290.7 30.9h0M283.8 37.3h0M283.8 23.4h0M275.5 39.3h0M270 44.4h0M268.6 38.8h0M268.6 36.7h0M265.8 44.8h0M264.5 32.5h0M263.1 34.6h0M261.7 46.4h0M261.7 39.2h0M261.7 25.4h0M260.3 41.2h0M258.9 36.8h0M258.9 34.6h0M257.6 45.9h0M256.2 45.8h0M254.8 37.7h0M253.4 49.5h0M253.4 51.3h0M252 52.6h0M250.7 46.4h0M250.7 39.2h0M249.3 53.4h0M249.3 38.1h0M247.9 36.8h0M247.9 42.6h0M247.9 41.2h0M246.5 39.6h0M246.5 38.8h0M245.1 53.8h0M243.8 53.5h0M243.8 56h0M241 37.7h0M238.2 52.2h0M235.5 49.5h0M235.5 67.3h0M234.1 33.6h0M234.1 37.9h0M232.7 47.5h0M232.7 46h0M232.7 52.9h0M230 53.5h0M230 42h0M228.6 57.6h0M227.2 49.9h0M227.2 60.1h0M225.8 35.5h0M224.4 52.9h0M224.4 46.6h0M221.7 47.8h0M218.9 67.9h0M217.5 67.6h0M217.5 43.9h0M213.4 51.3h0M212 64.9h0M207.9 64.3h0M205.1 59.8h0M201 55.4h0M199.6 62.9h0M195.5 57.7h0M195.5 58.6h0M194.1 42.7h0M194.1 80.1h0M194.1 62.7h0M192.7 59.8h0M188.6 81.9h0M185.8 67.1h0M185.8 58.6h0M185.8 56.6h0M184.4 80.9h0M183 87.7h0M177.5 50.1h0M177.5 55.4h0M173.4 68.4h0M169.2 94.8h0M167.9 80.3h0M161 64.4h0M161 69.5h0M159.6 37.2h0M158.2 66.5h0M151.3 96.3h0M138.9 96.8h0M138.9 41.1h0M120.9 93.3h0M300.3 21.9h0M297.6 30.6h0M289.3 27.5h0M282.4 26.5h0M275.5 31.4h0M271.4 29.3h0M271.4 39.3h0M268.6 13.9h0M265.8 39.7h0M263.1 23.5h0M260.3 46h0M260.3 45.9h0M257.6 30h0M253.4 45.9h0M253.4 38.4h0M253.4 48.3h0M252 42.8h0M252 43h0M250.7 49.5h0M250.7 47.6h0M250.7 51.1h0M247.9 31.4h0M247.9 51.4h0M245.1 52.2h0M243.8 49.5h0M241 43.2h0M238.2 57h0M238.2 59.2h0M236.9 53.4h0M236.9 55.5h0M235.5 45.9h0M235.5 55.8h0M235.5 33.4h0M235.5 61.6h0M235.5 58.6h0M234.1 40.8h0M234.1 55.4h0M234.1 58.9h0M230 61.2h0M228.6 47.1h0M228.6 50.1h0M228.6 55.3h0M227.2 32.6h0M225.8 66.8h0M225.8 47.4h0M220.3 42.6h0M220.3 52.2h0M220.3 53.9h0M218.9 62.7h0M217.5 41.7h0M217.5 52.1h0M216.2 59.8h0M213.4 62.8h0M212 57h0M210.6 55.5h0M209.3 35.3h0M207.9 58.1h0M207.9 67.2h0M207.9 67.5h0M202.4 54.9h0M202.4 48.9h0M202.4 49.9h0M202.4 52.5h0M201 73.2h0M201 74.7h0M198.2 76.2h0M198.2 66h0M198.2 37.7h0M198.2 76.7h0M195.5 57.6h0M195.5 73.9h0M192.7 72.2h0M188.6 59.8h0M184.4 69.5h0M183 57.7h0M183 85.6h0M177.5 85.3h0M177.5 89.3h0M176.1 38.8h0M176.1 96.7h0M174.8 84h0M170.6 77.5h0M166.5 89.2h0M141.6 101.9h0M109.9 63.6h0M286.5 38.8h0M286.5 37.6h0M283.8 35.3h0M282.4 43.1h0M279.6 36.8h0M279.6 32.2h0M276.9 46h0M270 33.3h0M270 38.3h0M268.6 41.5h0M268.6 36.7h0M267.2 37.5h0M265.8 42h0M264.5 42.4h0M261.7 28.8h0M261.7 52.6h0M260.3 46.7h0M260.3 48.3h0M256.2 37.1h0M254.8 31.2h0M254.8 38h0M253.4 50.6h0M250.7 46.6h0M246.5 51.3h0M246.5 48.2h0M245.1 45.1h0M245.1 40.1h0M243.8 39.2h0M243.8 49.5h0M242.4 37.6h0M242.4 40.8h0M239.6 46h0M238.2 54.5h0M238.2 46.4h0M236.9 54.5h0M236.9 39.6h0M236.9 41.2h0M235.5 50.6h0M235.5 46.6h0M235.5 43.5h0M232.7 43.4h0M230 66.7h0M228.6 37.7h0M228.6 62.9h0M225.8 38.3h0M225.8 50.5h0M224.4 61h0M223.1 44.4h0M223.1 51h0M221.7 38h0M221.7 47h0M218.9 57.6h0M218.9 68.1h0M218.9 51.5h0M217.5 43.5h0M216.2 57.3h0M216.2 48.2h0M213.4 32.1h0M210.6 63.7h0M209.3 53.7h0M207.9 77.1h0M207.9 48.2h0M206.5 57.6h0M203.7 65.2h0M201 58.1h0M198.2 70.3h0M195.5 91.9h0M194.1 68.7h0M194.1 58.9h0M192.7 93.9h0M192.7 68.1h0M191.3 86.5h0M191.3 50.3h0M185.8 95.5h0M184.4 61h0M181.7 86.5h0M177.5 91.5h0M176.1 51.1h0M170.6 91.6h0M166.5 65.3h0M147.2 79h0M145.8 75.8h0M144.4 28.8h0M137.5 73.9h0M93.3 125.9h0M283.8 29.8h0M279.6 34.4h0M278.3 36.4h0M276.9 37.3h0M272.7 39.3h0M271.4 45.1h0M270 28.5h0M270 49h0M267.2 47.5h0M264.5 48.4h0M264.5 34.4h0M263.1 50.6h0M263.1 35.9h0M263.1 31.3h0M263.1 44.6h0M261.7 33.7h0M261.7 47.8h0M261.7 37.1h0M260.3 38.8h0M258.9 40.7h0M258.9 38.8h0M257.6 47.6h0M256.2 47.2h0M256.2 49.8h0M254.8 26.1h0M254.8 51.5h0M252 50.2h0M250.7 47.4h0M250.7 38h0M249.3 42h0M247.9 55h0M246.5 46.2h0M245.1 41.6h0M245.1 50.3h0M243.8 36h0M242.4 61h0M241 60.9h0M238.2 51.8h0M235.5 38.1h0M234.1 54.5h0M234.1 50.7h0M232.7 35h0M230 59.2h0M230 49.8h0M225.8 58.4h0M223.1 69.2h0M223.1 60.6h0M220.3 57.8h0M220.3 65.3h0M220.3 38h0M218.9 66.9h0M218.9 61.3h0M218.9 59.7h0M218.9 52.7h0M217.5 62h0M210.6 60h0M209.3 66.1h0M209.3 65.6h0M209.3 56.4h0M207.9 67.9h0M206.5 63.6h0M206.5 58.4h0M206.5 72.4h0M203.7 71.5h0M202.4 58.9h0M202.4 67.7h0M201 60.8h0M201 55.7h0M196.8 77.8h0M196.8 53.3h0M195.5 55.5h0M192.7 49.7h0M191.3 78.2h0M188.6 88.9h0M187.2 81.5h0M184.4 77.4h0M184.4 68.4h0M177.5 76.3h0M172 97.5h0M161 79h0M152.7 82.2h0M148.5 48.6h0M147.2 86.9h0M138.9 107.7h0M137.5 81h0M122.3 56.6h0M285.2 21.1h0M282.4 31.2h0M278.3 36.4h0M275.5 48.3h0M272.7 39.9h0M271.4 36.3h0M268.6 19.8h0M264.5 34h0M263.1 43.5h0M261.7 49.4h0M258.9 39.5h0M257.6 40.3h0M254.8 40.9h0M253.4 45.5h0M253.4 48.3h0M253.4 48h0M249.3 42.6h0M249.3 50.6h0M249.3 34.4h0M249.3 51.3h0M249.3 30.1h0M249.3 45.9h0M247.9 40.9h0M247.9 34.1h0M246.5 34.9h0M245.1 54.6h0M243.8 56.6h0M242.4 54.9h0M242.4 43.2h0M241 49.9h0M241 47.9h0M239.6 55.5h0M238.2 31.4h0M238.2 42.4h0M235.5 41.7h0M235.5 44.3h0M235.5 59.3h0M234.1 63.1h0M234.1 49.3h0M231.3 42.8h0M228.6 65.6h0M228.6 44.8h0M227.2 46.7h0M227.2 39.9h0M227.2 58.4h0M225.8 49.5h0M224.4 49h0M224.4 58.1h0M224.4 35.9h0M224.4 38.1h0M223.1 47h0M221.7 64.7h0M221.7 54.2h0M220.3 59.7h0M218.9 53h0M218.9 53h0M217.5 51.5h0M217.5 61h0M217.5 54.2h0M216.2 65.1h0M216.2 58.1h0M216.2 51.4h0M214.8 60.8h0M214.8 49.5h0M213.4 58.4h0M212 67.7h0M212 58h0M210.6 67.9h0M206.5 58.2h0M206.5 31.2h0M203.7 57.3h0M201 44.7h0M199.6 79.9h0M198.2 86.5h0M192.7 52.5h0M189.9 81.7h0M188.6 79h0M180.3 77.5h0M178.9 73h0M178.9 78.3h0M177.5 80.1h0M166.5 85h0M165.1 94.1h0M152.7 79h0M148.5 87h0M140.3 86.9h0M281 35.7h0M279.6 21.1h0M271.4 35.2h0M271.4 38.5h0M271.4 27.8h0M270 37.9h0M265.8 39.7h0M264.5 39.7h0M263.1 45.8h0M258.9 42.8h0M256.2 43.8h0M256.2 30h0M254.8 39.6h0M253.4 40.5h0M253.4 40.7h0M250.7 39.3h0M247.9 53.8h0M247.9 49h0M246.5 40.7h0M245.1 36h0M245.1 54.9h0M242.4 53h0M242.4 48.7h0M241 46h0M241 40h0M241 37.7h0M238.2 52.6h0M236.9 50.3h0M236.9 36h0M234.1 64.5h0M234.1 57.4h0M232.7 50.7h0M232.7 63.7h0M232.7 39.6h0M232.7 50.5h0M230 27.3h0M230 44.4h0M227.2 40.5h0M227.2 59.8h0M227.2 71.4h0M225.8 67.6h0M224.4 51.4h0M223.1 57.7h0M223.1 42.4h0M221.7 34.8h0M220.3 63.9h0M220.3 60.2h0M220.3 58.5h0M220.3 34.4h0M214.8 43.4h0M213.4 74.8h0M212 64.3h0M210.6 58.6h0M210.6 51.1h0M209.3 57.4h0M207.9 61.3h0M207.9 43.2h0M206.5 76.6h0M206.5 68.8h0M205.1 56.6h0M205.1 69h0M203.7 57.4h0M203.7 43h0M201 70.4h0M199.6 70.6h0M199.6 80.5h0M198.2 61.3h0M196.8 65.9h0M195.5 63.6h0M192.7 80.1h0M191.3 60.9h0M189.9 41.1h0M189.9 72.3h0M187.2 32.1h0M187.2 75.4h0M183 80.2h0M183 71.2h0M181.7 76.2h0M162.3 93.6h0M162.3 89.2h0M152.7 102.2h0M148.5 65.6h0M147.2 86.5h0M147.2 97.2h0M129.2 87.2h0M122.3 61.3h0M296.2 34.6h0M292.1 38.7h0M290.7 32.2h0M282.4 27.8h0M281 26.2h0M278.3 39.6h0M272.7 33.3h0M270 26.5h0M268.6 23.1h0M265.8 30.2h0M264.5 32.5h0M260.3 35h0M260.3 39.6h0M258.9 47h0M258.9 25.4h0M256.2 40.3h0M256.2 38.3h0M256.2 28.5h0M252 52.2h0M252 17.4h0M247.9 43.8h0M247.9 49.1h0M245.1 48.9h0M243.8 42.7h0M243.8 36.5h0M242.4 44.3h0M242.4 45h0M241 59.3h0M241 41.1h0M241 38h0M239.6 48.3h0M238.2 48.4h0M238.2 39.6h0M234.1 51.8h0M232.7 54.7h0M231.3 67.3h0M231.3 45.9h0M230 55h0M230 59.4h0M230 41.1h0M228.6 73.6h0M225.8 64.3h0M225.8 58h0M223.1 58.6h0M223.1 65.1h0M221.7 54.6h0M221.7 59.4h0M221.7 47h0M220.3 59.2h0M220.3 42.7h0M220.3 40.7h0M218.9 57.3h0M218.9 57.3h0M217.5 57.4h0M214.8 52.2h0M214.8 54.2h0M214.8 80.3h0M214.8 48.9h0M213.4 78.2h0M210.6 54.1h0M210.6 67.5h0M209.3 54.3h0M203.7 85.6h0M203.7 51.3h0M199.6 65.9h0M195.5 69.5h0M194.1 69.1h0M192.7 56.2h0M189.9 71.6h0M187.2 77.8h0M185.8 77.9h0M180.3 76.9h0M176.1 31.2h0M176.1 74.7h0M170.6 72.2h0M166.5 76.7h0M161 92.4h0M161 77.3h0M159.6 34.4h0M158.2 77.1h0M133.4 77h0M133.4 83.8h0M123.7 69.5h0M119.6 94.4h0M93.3 73h0M289.3 35.6h0M279.6 19.8h0M279.6 43h0M278.3 34.2h0M278.3 16.3h0M276.9 34.5h0M276.9 38.5h0M272.7 34.5h0M264.5 36.4h0M264.5 43.9h0M261.7 35.5h0M261.7 42.6h0M258.9 50.5h0M256.2 26.7h0M254.8 38h0M253.4 33.3h0M253.4 38.5h0M247.9 40.8h0M246.5 50.2h0M246.5 54.1h0M245.1 49.9h0M245.1 42h0M243.8 56.2h0M243.8 53.8h0M242.4 45.5h0M242.4 38.8h0M242.4 34.8h0M238.2 36.5h0M238.2 52.2h0M238.2 35.6h0M236.9 33h0M236.9 51.1h0M236.9 49.4h0M234.1 40.4h0M234.1 45.5h0M234.1 59.6h0M234.1 69.2h0M232.7 42.6h0M231.3 39.6h0M230 55.3h0M230 62.9h0M228.6 32.5h0M227.2 57.4h0M227.2 50.6h0M225.8 69.6h0M224.4 63.2h0M223.1 65.5h0M223.1 51h0M221.7 58.2h0M220.3 44.6h0M220.3 51.3h0M218.9 51.1h0M217.5 61.8h0M212 59.8h0M212 66h0M212 65.2h0M212 53h0M210.6 57.7h0M210.6 57.4h0M209.3 62.7h0M205.1 47.9h0M205.1 75.2h0M203.7 50.7h0M203.7 31.8h0M203.7 71.4h0M201 63.3h0M201 70h0M199.6 70h0M199.6 60.5h0M196.8 49.8h0M192.7 67.2h0M191.3 68.7h0M189.9 66.4h0M188.6 76.7h0M188.6 83.8h0M185.8 64.8h0M183 45.5h0M180.3 58.1h0M176.1 79h0M174.8 66.9h0M170.6 71.5h0M169.2 88.1h0M161 88.5h0M159.6 96.8h0M149.9 58.6h0M132 107.3h0M286.5 33.2h0M281 36.7h0M281 32.8h0M279.6 26.9h0M275.5 32.9h0M268.6 36h0M265.8 34.4h0M264.5 40.4h0M263.1 36.7h0M263.1 50.5h0M261.7 37.5h0M261.7 43h0M260.3 49h0M256.2 55h0M254.8 47.6h0M253.4 46.7h0M250.7 43.2h0M249.3 40.5h0M249.3 30h0M246.5 46.8h0M246.5 40.5h0M246.5 34.4h0M243.8 44h0M242.4 45.1h0M241 34.6h0M239.6 37.3h0M236.9 52.3h0M236.9 46.3h0M235.5 52.7h0M235.5 47.6h0M235.5 36.8h0M234.1 61.8h0M234.1 26.2h0M232.7 49.1h0M231.3 57.3h0M231.3 51h0M230 39.5h0M228.6 59h0M228.6 51.1h0M228.6 32.9h0M224.4 46h0M224.4 49.7h0M223.1 54.9h0M221.7 52.7h0M221.7 54.6h0M220.3 62.5h0M220.3 40.4h0M218.9 21h0M216.2 58.1h0M213.4 48h0M210.6 63.7h0M209.3 63.5h0M207.9 61.2h0M207.9 51.5h0M207.9 61.3h0M206.5 58h0M206.5 56.1h0M206.5 60.8h0M205.1 60h0M203.7 64.4h0M203.7 72.3h0M203.7 49.9h0M203.7 51.8h0M201 53.3h0M198.2 65.6h0M195.5 79h0M195.5 71.1h0M194.1 79h0M192.7 65.6h0M188.6 62h0M187.2 60.5h0M184.4 76.3h0M184.4 47.8h0M181.7 77.9h0M180.3 85.3h0M177.5 87.6h0M169.2 85h0M169.2 79h0M163.7 73.5h0M155.4 85h0M151.3 85.4h0M116.8 96.4h0M107.1 63.6h0M85.1 79h0" stroke="#1d4ed8" stroke-width="3.0" stroke-linecap="round" stroke-opacity="0.45" fill="none"/></svg>
           <figcaption><b>VEX Visualizer, Worlds 2026 archive.</b> TrueSkill rating against match win rate, 856 high school teams with match results.</figcaption>
         </figure>
-        <div class="pillar-content">
-          <div class="pillar-card-header">
-            <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-            </svg>
-            <h3 class="pillar-name">Robotics</h3>
-          </div>
-          <p class="pillar-subtitle">Software and data analysis for the VEX Robotics Competition, and a completed concept study on NASA spaceflight plant data.</p>
-          <div class="pillar-chips">
-            <span class="pillar-chip">VEX Visualizer</span>
-            <span class="pillar-chip">Override game guide</span>
-            <span class="pillar-chip">Worlds 2026 archive</span>
-            <span class="pillar-chip">LEAF-Link</span>
-          </div>
-          <div class="pillar-link">See the projects</div>
-        </div>
-      </a>
+      </article>
 
-      <a class="pillar-card food" href="https://food.nullsetlabs.org/">
+      <article class="area food reveal" aria-labelledby="area-food">
+        <div class="area-main">
+          <div class="area-head">
+            <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.5c1 1.5.5 7-3 11.5c-2.5 3.2-6.4 4-7.2 4.9"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+            <h3 class="area-name" id="area-food">Food Systems and Access</h3>
+            <a class="area-site" href="https://food.nullsetlabs.org/">food.nullsetlabs.org <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+          <p class="area-scope">Research and software on food bank operations, access to food, and nutritional quality ratings.</p>
+
+          <div class="sub">
+            <ul class="items">
+              <li>
+            <a class="pi" href="https://nullsetlabs.org/foodbank-dashboard/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">Pantry Dashboard</span><span class="chip chip-live">Live</span></span>
+                <span class="pi-desc">Charts from food bank intake records</span>
+                <span class="pi-meta">Works on a spreadsheet supplied by the user, processed in the browser. v1.0, May 2026.</span>
+              </span>
+            </a>
+              </li>
+              <li>
+            <a class="pi" href="https://food.nullsetlabs.org/nutriscan/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5c-1.6-1.3-4.2-1.4-5.8.2-2 2-1.6 6 .3 9 1.4 2.3 3.2 3.9 5.5 2.8 2.3 1.1 4.1-.5 5.5-2.8 1.9-3 2.3-7 .3-9-1.6-1.6-4.2-1.5-5.8-.2z"/><path d="M12 7.5c0-2 .9-3.6 2.8-4.5"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">NutriScan</span><span class="chip chip-prep">In Preparation</span></span>
+                <span class="pi-desc">Nutritional quality classifier</span>
+                <span class="pi-meta">Public food composition databases. No public release yet.</span>
+              </span>
+            </a>
+              </li>
+              <li>
+            <a class="pi" href="https://food.nullsetlabs.org/community-food-bank/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">Food Bank Efficiency</span><span class="chip chip-prep">In Preparation</span></span>
+                <span class="pi-desc">Research on food bank operations</span>
+                <span class="pi-meta">Intake and distribution records from local food banks. Write-up in preparation.</span>
+              </span>
+            </a>
+              </li>
+            </ul>
+          </div>
+        </div>
         <figure class="project-figure">
           <svg class="fig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart of pounds received and distributed per month in the synthetic sample workbook, May 2025 to April 2026." font-family="JetBrains Mono, ui-monospace, monospace"><line x1="40" y1="146" x2="300" y2="146" stroke="#e0d9ca" stroke-width="0.8"/><text x="35" y="149" text-anchor="end" font-size="9.5" fill="#55534c">0</text><line x1="40" y1="87.2" x2="300" y2="87.2" stroke="#e0d9ca" stroke-width="0.8"/><text x="35" y="90.2" text-anchor="end" font-size="9.5" fill="#55534c">5k</text><line x1="40" y1="28.4" x2="300" y2="28.4" stroke="#e0d9ca" stroke-width="0.8"/><text x="35" y="31.4" text-anchor="end" font-size="9.5" fill="#55534c">10k</text><text x="63.6" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Jun 2025</text><text x="134.5" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Sep 2025</text><text x="205.5" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Dec 2025</text><text x="276.4" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Mar 2026</text><line x1="40" y1="146" x2="300" y2="146" stroke="#cfc6b2" stroke-width="1"/><text x="9" y="82.0" transform="rotate(-90 9 82.0)" text-anchor="middle" font-size="9.5" fill="#55534c">Pounds per month</text><path class="draw" d="M40 51.3 L63.6 73.4 L87.3 88 L110.9 92.5 L134.5 84.1 L158.2 118.4 L181.8 68.3 L205.5 27.5 L229.1 82.7 L252.7 72.4 L276.4 102.4 L300 38.4" fill="none" stroke="#8a6a2f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path class="pts" d="M40 51.3h0M63.6 73.4h0M87.3 88h0M110.9 92.5h0M134.5 84.1h0M158.2 118.4h0M181.8 68.3h0M205.5 27.5h0M229.1 82.7h0M252.7 72.4h0M276.4 102.4h0M300 38.4h0" stroke="#8a6a2f" stroke-width="4" stroke-linecap="round" stroke-opacity="1" fill="none"/><path class="draw" d="M40 133.1 L63.6 128 L87.3 107.7 L110.9 104.2 L134.5 113 L158.2 120 L181.8 96.5 L205.5 100.6 L229.1 130.3 L252.7 103.9 L276.4 119.5 L300 127" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path class="pts" d="M40 133.1h0M63.6 128h0M87.3 107.7h0M110.9 104.2h0M134.5 113h0M158.2 120h0M181.8 96.5h0M205.5 100.6h0M229.1 130.3h0M252.7 103.9h0M276.4 119.5h0M300 127h0" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-opacity="1" fill="none"/><g font-size="9.5" fill="#55534c"><line x1="40" y1="7" x2="52" y2="7" stroke="#8a6a2f" stroke-width="2"/><text x="56" y="10">Received</text><line x1="104" y1="7" x2="116" y2="7" stroke="#1d4ed8" stroke-width="2"/><text x="120" y="10">Distributed</text></g></svg>
           <figcaption><b>Pantry Dashboard, synthetic sample workbook.</b> Pounds received and distributed per month, May 2025 to April 2026.</figcaption>
         </figure>
-        <div class="pillar-content">
-          <div class="pillar-card-header">
-            <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.5c1 1.5.5 7-3 11.5c-2.5 3.2-6.4 4-7.2 4.9"/>
-              <path d="M2 21c0-3 1.85-5.36 5.08-6"/>
-            </svg>
-            <h3 class="pillar-name">Food Systems and Access</h3>
-          </div>
-          <p class="pillar-subtitle">Research and software on food bank operations, access to food, and nutritional quality ratings.</p>
-          <div class="pillar-chips">
-            <span class="pillar-chip">Pantry Dashboard</span>
-            <span class="pillar-chip">NutriScan</span>
-            <span class="pillar-chip">Food Bank Efficiency</span>
-          </div>
-          <div class="pillar-link">See the projects</div>
-        </div>
-      </a>
+      </article>
 
     </div>
   </section>
 
-  <section id="status" class="block reveal">
-    <div class="section-label">Status</div>
-    <h2 class="section-title">Project status</h2>
-    <div class="status-wrap">
-      <table class="status-table">
-        <thead><tr><th scope="col">Project and status</th><th scope="col">Data</th><th scope="col">Updates and versions</th></tr></thead>
-        <tbody class="robo">
-          <tr class="group"><th colspan="3" scope="colgroup">Robotics</th></tr>
-          <tr>
-            <td><a href="https://vex.nullsetlabs.org/visualizer/">VEX Visualizer</a><div class="st-chip"><span class="chip chip-live">Live</span></div></td>
-            <td data-label="Data">Official VEX Events data, 2026-2027 season</td>
-            <td data-label="Updates">Signature events every 30 minutes while they run; other events on Mondays and Thursdays</td>
-          </tr>
-          <tr>
-            <td><a href="https://vex.nullsetlabs.org/visualizer/worlds-2026/">Worlds 2026 dashboard</a><div class="st-chip"><span class="chip chip-archive">Archive</span></div></td>
-            <td data-label="Data">866 high school teams, 2026 VEX World Championship</td>
-            <td data-label="Updates">Kept as an archive since October 2026</td>
-          </tr>
-          <tr>
-            <td><a href="https://robotics.nullsetlabs.org/leaf-link/">LEAF-Link</a><div class="st-chip"><span class="chip chip-done">Completed</span></div></td>
-            <td data-label="Data">NASA OSDR study OSD-37 and a growth-chamber simulation</td>
-            <td data-label="Updates">v1.1, October 3, 2026; analysis code published</td>
-          </tr>
-        </tbody>
-        <tbody class="food">
-          <tr class="group"><th colspan="3" scope="colgroup">Food Systems and Access</th></tr>
-          <tr>
-            <td><a href="https://nullsetlabs.org/foodbank-dashboard/">Pantry Dashboard</a><div class="st-chip"><span class="chip chip-live">Live</span></div></td>
-            <td data-label="Data">A spreadsheet supplied by the user, processed in the browser</td>
-            <td data-label="Updates">v1.0, May 2026</td>
-          </tr>
-          <tr>
-            <td><a href="https://food.nullsetlabs.org/nutriscan/">NutriScan</a><div class="st-chip"><span class="chip chip-prep">In Preparation</span></div></td>
-            <td data-label="Data">Public food composition databases</td>
-            <td data-label="Updates">No public release yet</td>
-          </tr>
-          <tr>
-            <td><a href="https://food.nullsetlabs.org/community-food-bank/">Community Food Bank Efficiency</a><div class="st-chip"><span class="chip chip-prep">In Preparation</span></div></td>
-            <td data-label="Data">Intake and distribution records from local food banks</td>
-            <td data-label="Updates">Write-up in preparation</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <!-- Updates: newest first, one line each, dated by month. -->
+  <section id="updates" class="block reveal">
+    <div class="section-label">Updates</div>
+    <h2 class="section-title">Releases and changes</h2>
+    <ol class="updates-list panel">
+      <li><a href="https://vex.nullsetlabs.org/visualizer/"><time datetime="2026-11">Nov 2026</time><span class="u-robo">VEX Visualizer lists registered teams for upcoming events and adds a History tab of 2024-2025 and 2025-2026 awards<span class="sr-only"> (Robotics and Automation)</span></span></a></li>
+      <li><a href="https://robotics.nullsetlabs.org/leaf-link/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">LEAF-Link concept study completed; results and code published<span class="sr-only"> (Robotics and Automation)</span></span></a></li>
+      <li><a href="https://vex.nullsetlabs.org/visualizer/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">VEX Visualizer switched to the <span class="nw">2026-2027</span> Override season<span class="sr-only"> (Robotics and Automation)</span></span></a></li>
+      <li><a href="https://vex.nullsetlabs.org/visualizer/worlds-2026/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">Worlds 2026 dashboard kept as an archive<span class="sr-only"> (Robotics and Automation)</span></span></a></li>
+      <li><a href="https://nullsetlabs.org/foodbank-dashboard/"><time datetime="2026-05">May 2026</time><span class="u-food">Pantry Dashboard released<span class="sr-only"> (Food Systems and Access)</span></span></a></li>
+      <li><a href="https://food.nullsetlabs.org/"><time datetime="2026-05">May 2026</time><span class="u-food">NutriScan and Food Bank Efficiency project pages published<span class="sr-only"> (Food Systems and Access)</span></span></a></li>
+    </ol>
   </section>
 
   <section id="about" class="block reveal">
@@ -796,12 +634,7 @@
         <h2 class="section-title">About the lab</h2>
         <div class="about-body">
           <p>Null Set Labs is a <strong>youth-led research lab</strong>. Its work is computational: software, statistical analysis of public and partner data, and written reports of methods and results.</p>
-          <p>The work is organized in two research areas:</p>
-          <ul class="about-areas">
-            <li><strong>Robotics.</strong> The VEX Visualizer season tracker for the VEX V5 Robotics Competition and its Worlds 2026 archive, and LEAF-Link, a completed concept study on NASA spaceflight plant data for the LEAF lunar payload.</li>
-            <li><strong>Food Systems and Access.</strong> The Pantry Dashboard for food bank intake records, NutriScan, a nutritional quality classifier (in preparation), and the Community Food Bank Efficiency project on food bank operations (in preparation).</li>
-          </ul>
-          <p>Source code for the released software is public at <a href="https://github.com/nullsetlabs">github.com/nullsetlabs</a>.</p>
+          <p>The work is organized in two research areas, Robotics and Automation, and Food Systems and Access. Source code for the released software is public at <a href="https://github.com/nullsetlabs">github.com/nullsetlabs</a>.</p>
         </div>
         <div class="about-arjun">
           <div class="about-arjun-label">About Arjun</div>
@@ -834,11 +667,10 @@
     <div class="footer-col">
       <h2>Sitemap</h2>
       <ul>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#research">Research areas</a></li>
-        <li><a href="#status">Project status</a></li>
+        <li><a href="#updates">Updates</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="https://robotics.nullsetlabs.org">Robotics</a></li>
+        <li><a href="https://robotics.nullsetlabs.org">Robotics and Automation</a></li>
         <li><a href="https://food.nullsetlabs.org">Food Systems and Access</a></li>
         <li><a href="https://vex.nullsetlabs.org">VEX</a></li>
       </ul>
