@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nullsetlabs.org/">
 <meta property="og:title" content="Null Set Labs">
-<meta property="og:description" content="A youth-led research lab building open tools across robotics, food systems and access, and related research. First principles. Open tools. Public good.">
+<meta property="og:description" content="A youth-led research lab publishing software and data analyses in robotics and in food systems and access.">
 <meta property="og:image" content="https://nullsetlabs.org/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,11 +27,11 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Null Set Labs">
-<meta name="twitter:description" content="A youth-led research lab building open tools across robotics, food systems and access, and related research.">
+<meta name="twitter:description" content="A youth-led research lab publishing software and data analyses in robotics and in food systems and access.">
 <meta name="twitter:image" content="https://nullsetlabs.org/og-preview.png">
 
 <!-- General Meta -->
-<meta name="description" content="Null Set Labs is a youth-led research lab. Open tools and research in robotics, food systems and access, and related research.">
+<meta name="description" content="Null Set Labs is a youth-led research lab publishing software and data analyses in robotics and in food systems and access: the VEX Visualizer, LEAF-Link, the Pantry Dashboard and NutriScan.">
 <meta name="author" content="Arjun">
 <link rel="canonical" href="https://nullsetlabs.org/">
 <meta name="keywords" content="Null Set Labs, youth-led research, open tools, robotics research, food systems research, VEX Visualizer, NutriScan, Pantry Dashboard, Arjun, public good research">
@@ -138,10 +138,6 @@
   .hero-tagline-primary { font-family: 'Newsreader', serif; font-weight: 400; font-style: italic;
     font-size: clamp(18px, 2vw, 23px); color: var(--text-dim);
     max-width: 600px; margin: 0 auto 18px; line-height: 1.4; }
-  .hero-tagline-secondary { font-family: 'JetBrains Mono', monospace; font-size: 12px;
-    font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 32px; }
-  .hero-tagline-secondary .sep { color: var(--text-dimmer); margin: 0 10px; }
   .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .hero-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; min-height: 46px;
     border: 1px solid var(--accent-border); border-radius: 999px;
@@ -257,13 +253,6 @@
   .pillar-card.robo { --pc: var(--robo); --pborder: var(--robo-border); }
   .pillar-card.food { --pc: var(--food); --pborder: var(--food-border); }
   .pillar-card:hover { border-color: var(--pborder); background: var(--surface-2); transform: translateY(-2px); }
-  .pillar-card:hover .pillar-visual { opacity: 1; }
-  .pillar-visual { aspect-ratio: 16 / 7; color: var(--pc);
-    background: linear-gradient(180deg, #efeadf 0%, #e9e3d5 100%);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0.92; transition: opacity 0.25s ease; position: relative; overflow: hidden; }
-  .pillar-visual svg { width: 100%; height: 100%; display: block; }
   .pillar-content { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
   .pillar-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
   .pillar-icon { width: 28px; height: 28px; color: var(--pc); flex-shrink: 0; display: block; }
@@ -280,23 +269,6 @@
     letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
   .pillar-link::after { content: '\2192'; margin-left: 8px; font-family: 'Inter', sans-serif; }
 
-  /* Current status cards */
-  .status-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-  .status-card { --pc: var(--accent); padding: 22px 22px 20px; border: 1px solid var(--border); border-left: 3px solid var(--pc);
-    border-radius: 12px; background: var(--surface);
-    display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s, background 0.2s; }
-  .status-card.robo { --pc: var(--robo); --pborder: var(--robo-border); }
-  .status-card.food { --pc: var(--food); --pborder: var(--food-border); }
-  .status-card:hover { background: var(--surface-2); border-color: var(--pborder); border-left-color: var(--pc); }
-  .status-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .status-name { font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
-    font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--pc); }
-  .status-heading { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 500;
-    letter-spacing: -0.2px; color: var(--text); line-height: 1.25; }
-  .status-body { font-size: 14.5px; line-height: 1.6; color: var(--text-dim); }
-  .status-more { margin-top: auto; padding-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
-    letter-spacing: 1px; text-transform: uppercase; color: var(--pc); }
-  .status-more::after { content: '\2192'; margin-left: 8px; font-family: 'Inter', sans-serif; }
 
   /* About */
   .about-card { background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
@@ -319,16 +291,6 @@
     letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
   .about-arjun-body { font-family: 'Newsreader', serif; font-size: 18px;
     line-height: 1.6; color: var(--text); margin: 0; }
-  .how-block { margin: 32px 0 8px; padding: 24px 24px; border: 1px solid var(--border);
-    border-radius: 12px; background: rgba(128, 98, 44, 0.04); }
-  .how-label { font-family: 'JetBrains Mono', monospace; font-size: 11px;
-    letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-  .how-list { padding: 0; margin: 0; display: grid; gap: 12px; }
-  .how-list li { position: relative; padding-left: 26px;
-    font-family: 'Newsreader', serif; font-size: 17px; line-height: 1.55; color: var(--text); }
-  .how-list li::before { content: ''; position: absolute; left: 4px; top: 0.72em;
-    width: 12px; height: 1px; background: var(--accent); }
-  .how-list strong { font-weight: 600; color: var(--accent-bright); }
 
   /* Footer */
   footer { border-top: 1px solid var(--border); padding: 56px 24px 40px; margin-top: 24px; }
@@ -347,11 +309,19 @@
   .footer-bottom { max-width: 1080px; margin: 0 auto; padding-top: 24px;
     border-top: 1px solid var(--border); display: flex; justify-content: space-between;
     align-items: center; font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
+
+  .pillar-card .project-figure { padding: 16px 18px 12px; }
+  .pillar-card:hover { box-shadow: 0 1px 2px rgba(26, 26, 34, 0.04), 0 14px 32px -18px rgba(26, 26, 34, 0.28); }
+  .status-table tr.group th { color: var(--pc, var(--accent)); }
+  .status-table tbody.robo { --pc: var(--robo); }
+  .status-table tbody.food { --pc: var(--food); }
+  .about-body a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-border); text-underline-offset: 3px; }
+
   .footer-bottom-right { display: flex; gap: 16px; }
 
   /* Tablet: two columns inside the main column */
   @media (min-width: 700px) {
-    .pillars, .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   }
 
@@ -382,8 +352,6 @@
     .layout { padding: 0 16px; }
     .hero { padding: 40px 0 32px; }
     .hero-glyph { width: 104px; height: 104px; margin-bottom: 22px; }
-    .hero-tagline-secondary { font-size: 11px; letter-spacing: 1px; }
-    .hero-tagline-secondary .sep { margin: 0 6px; }
     .pi { min-height: 48px; }
     .tabs a { min-height: 44px; padding: 6px 12px; font-size: 13px; }
     .tabs { margin-left: 8px; }
@@ -394,11 +362,9 @@
     .about-card { padding: 28px 20px; }
     .about-body { font-size: 17px; }
     .about-areas li, .about-arjun-body { font-size: 17px; }
-    .how-block { padding: 20px 18px; }
-    .how-list li { font-size: 16px; }
     .pillar-content { padding: 18px 18px 20px; }
     .pillar-name { font-size: 21px; }
-    .pillar-link, .status-more { min-height: 44px; display: inline-flex; align-items: center; }
+    .pillar-link { min-height: 44px; display: inline-flex; align-items: center; }
     .footer-inner { grid-template-columns: 1fr; gap: 28px; }
     .footer-col li { font-size: 15px; margin-bottom: 4px; }
     .footer-col li a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 6px 0; }
@@ -412,8 +378,6 @@
     .hero-ctas { flex-direction: column; align-items: stretch; }
     .hero h1 { font-size: clamp(32px, 10vw, 40px); }
     .hero-tagline-primary { font-size: 17px; }
-    .hero-tagline-secondary { font-size: 10.5px; letter-spacing: 0.6px; }
-    .hero-tagline-secondary .sep { margin: 0 4px; }
     .panel { padding: 16px 12px; }
     .live-stats dd { font-size: 20px; }
   }
@@ -432,7 +396,84 @@
     .hero-glyph { animation: none; }
     .pillar-card:hover { transform: none; }
   }
+
+  /* Figures, key facts, status table and motion (design pass, November 2026) */
+  h1, h2, h3, .project-name, .section-title { text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  .fig { width: 100%; height: auto; display: block; overflow: visible; }
+  .project-figure {
+    margin: 0; padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fdfcf8 0%, var(--surface) 100%);
+  }
+  .project-figure figcaption {
+    margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.55; color: var(--text-dim);
+  }
+  .project-figure figcaption b { color: var(--text); font-weight: 600; }
+  @media (min-width: 769px) { .projects-grid .project-figure figcaption { min-height: 4.65em; } }
+  .facts {
+    display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px;
+    margin: 2px 0 16px; font-size: 13.5px; line-height: 1.45;
+  }
+  .facts dt {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--text-dim); padding-top: 2px;
+  }
+  .facts dd { color: var(--text); }
+  .key-result {
+    border-left: 2px solid var(--accent); padding: 1px 0 1px 12px; margin: 0 0 14px;
+    font-family: 'Newsreader', serif; font-size: 17px; line-height: 1.45; color: var(--text);
+  }
+  .pill-archive { background: rgba(106, 103, 94, 0.12); color: var(--text-dim); }
+  .pill-archive::before { background: var(--text-dimmer); }
+  .status-table {
+    width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  }
+  .status-table th {
+    text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
+    padding: 12px 16px; border-bottom: 1px solid var(--border-strong); background: var(--surface-2);
+  }
+  .status-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.45; color: var(--text-dim); }
+  .status-table tr:last-child td { border-bottom: 0; }
+  .status-table td:first-child { color: var(--text); font-weight: 500; width: 30%; min-width: 170px; }
+  .status-table .st-chip { margin-top: 7px; }
+  .status-table a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-border); text-underline-offset: 3px; }
+  .status-table a:hover { text-decoration-color: var(--accent); }
+  .status-table tr.group th { background: transparent; color: var(--accent); border-bottom: 1px solid var(--border); padding: 14px 16px 8px; }
+  .status-table tbody + tbody tr.group th { border-top: 1px solid var(--border-strong); }
+  .status-wrap { container: status / inline-size; }
+  @container status (max-width: 640px) {
+    .status-table thead { display: none; }
+    .status-table, .status-table tbody, .status-table tr, .status-table td { display: block; width: 100%; }
+    .status-table tr { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .status-table tr:last-child { border-bottom: 0; }
+    .status-table td { padding: 3px 0; border: 0; white-space: normal; }
+    .status-table td:first-child { font-size: 16px; padding-bottom: 6px; }
+    .status-table td[data-label]::before {
+      content: attr(data-label) '  '; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-dimmer);
+    }
+  }
+  /* Motion is opt-in: without script, or with reduced motion requested, everything is shown at once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .motion .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.2, .65, .2, 1), transform 0.7s cubic-bezier(.2, .65, .2, 1); }
+    .motion .reveal.is-in { opacity: 1; transform: none; }
+    .motion .reveal .fig .draw { stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000); transition: stroke-dashoffset 1.6s cubic-bezier(.35, .6, .2, 1) 0.25s; }
+    .motion .reveal.is-in .fig .draw { stroke-dashoffset: 0; }
+    .motion .reveal .fig .pts { opacity: 0; transition: opacity 0.9s ease 0.45s; }
+    .motion .reveal.is-in .fig .pts { opacity: 1; }
+  }
+  @media print { .motion .reveal, .motion .reveal .fig .pts { opacity: 1 !important; transform: none !important; } .motion .reveal .fig .draw { stroke-dashoffset: 0 !important; } }
 </style>
+<script>
+  /* Motion is opt-in: only with script running and no reduced-motion preference. */
+  if ('IntersectionObserver' in window && window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('motion');
+    setTimeout(function () { if (!window.nslReveal) document.documentElement.classList.remove('motion'); }, 3000);
+  }
+</script>
 </head>
 <body>
 
@@ -476,8 +517,7 @@
       <line x1="42" y1="158" x2="158" y2="42" stroke="url(#heroSlashGradient)" stroke-width="9" stroke-linecap="round"/>
     </svg>
     <h1>Null Set Labs</h1>
-    <p class="hero-tagline-primary">A youth-led research lab building open tools across robotics, food systems and access, and related research.</p>
-    <p class="hero-tagline-secondary"><span class="nw">First principles</span> <span class="sep">&middot;</span> <span class="nw">Open tools</span> <span class="sep">&middot;</span> <span class="nw">Public good</span></p>
+    <p class="hero-tagline-primary">A youth-led research lab. Software and data analysis in robotics and in food systems and access.</p>
     <div class="hero-ctas">
       <a href="https://vex.nullsetlabs.org/visualizer/" class="hero-cta hero-cta-primary">
         Open the VEX Visualizer
@@ -602,7 +642,7 @@
     <section class="panel" aria-labelledby="live-title">
       <div class="live-head">
         <span class="live-dot" aria-hidden="true"></span>
-        <h2 class="panel-title" id="live-title">Live now</h2>
+        <h2 class="panel-title" id="live-title">Current season</h2>
       </div>
       <p class="live-sub"><strong>VEX V5 Robotics Competition, <span class="nw">2026-2027</span>.</strong> Results from official VEX Events data.</p>
       <div id="live-data" hidden>
@@ -639,52 +679,16 @@
     </section>
   </aside>
 
-  <section id="research" class="block">
-    <div class="section-label">Research areas</div>
-    <h2 class="section-title">What the lab is working on</h2>
+  <section id="research" class="block reveal">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">Research areas</h2>
     <div class="pillars">
 
       <a class="pillar-card robo" href="https://robotics.nullsetlabs.org/">
-        <div class="pillar-visual">
-          <svg viewBox="0 0 280 122" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <g transform="translate(0 -18)">
-              <g stroke="#d3cbb9" stroke-width="1" opacity="0.9">
-                <line x1="34" y1="42" x2="34" y2="120"/>
-                <line x1="52" y1="42" x2="52" y2="120"/>
-                <line x1="70" y1="42" x2="70" y2="120"/>
-                <line x1="26" y1="60" x2="78" y2="60"/>
-                <line x1="26" y1="80" x2="78" y2="80"/>
-                <line x1="26" y1="100" x2="78" y2="100"/>
-              </g>
-              <circle cx="52" cy="80" r="2.5" fill="currentColor"/>
-              <circle cx="70" cy="100" r="2.5" fill="currentColor" opacity="0.7"/>
-              <g transform="translate(140 80)">
-                <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none">
-                  <line x1="0" y1="-44" x2="0" y2="-36"/>
-                  <line x1="31" y1="-31" x2="26" y2="-26"/>
-                  <line x1="44" y1="0" x2="36" y2="0"/>
-                  <line x1="31" y1="31" x2="26" y2="26"/>
-                  <line x1="0" y1="44" x2="0" y2="36"/>
-                  <line x1="-31" y1="31" x2="-26" y2="26"/>
-                  <line x1="-44" y1="0" x2="-36" y2="0"/>
-                  <line x1="-31" y1="-31" x2="-26" y2="-26"/>
-                </g>
-                <circle r="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                <circle r="14" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
-                <circle r="2.5" fill="currentColor"/>
-              </g>
-              <g stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round">
-                <line x1="190" y1="80" x2="226" y2="58"/>
-                <line x1="226" y1="58" x2="252" y2="58"/>
-                <line x1="190" y1="80" x2="226" y2="102"/>
-                <line x1="226" y1="102" x2="252" y2="102"/>
-              </g>
-              <circle cx="190" cy="80" r="2.5" fill="currentColor"/>
-              <rect x="248" y="54" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
-              <rect x="248" y="98" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
-            </g>
-          </svg>
-        </div>
+        <figure class="project-figure">
+          <svg class="fig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatter plot of 856 Worlds 2026 high school teams: TrueSkill rating against match win rate; the two rise together." font-family="JetBrains Mono, ui-monospace, monospace"><line x1="34" y1="146" x2="310" y2="146" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="149" text-anchor="end" font-size="9.5" fill="#55534c">0%</text><line x1="34" y1="112.5" x2="310" y2="112.5" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="115.5" text-anchor="end" font-size="9.5" fill="#55534c">25%</text><line x1="34" y1="79" x2="310" y2="79" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="82" text-anchor="end" font-size="9.5" fill="#55534c">50%</text><line x1="34" y1="45.5" x2="310" y2="45.5" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="48.5" text-anchor="end" font-size="9.5" fill="#55534c">75%</text><line x1="34" y1="12" x2="310" y2="12" stroke="#e0d9ca" stroke-width="0.8"/><text x="29" y="15" text-anchor="end" font-size="9.5" fill="#55534c">100%</text><text x="34" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">10</text><text x="103" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">15</text><text x="172" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">20</text><text x="241" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">25</text><text x="310" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">30</text><line x1="34" y1="146" x2="310" y2="146" stroke="#cfc6b2" stroke-width="1"/><text x="172.0" y="172" text-anchor="middle" font-size="9.5" fill="#55534c">TrueSkill rating</text><text x="9" y="79.0" transform="rotate(-90 9 79.0)" text-anchor="middle" font-size="9.5" fill="#55534c">Match win rate</text><path class="pts" d="M301.7 23.1h0M296.2 36.7h0M289.3 28.6h0M282.4 18.4h0M282.4 27.4h0M279.6 37.9h0M275.5 42.6h0M275.5 25h0M272.7 33.8h0M271.4 40h0M268.6 46.2h0M267.2 30.2h0M265.8 40.1h0M264.5 38.3h0M263.1 38h0M261.7 34.9h0M257.6 31.6h0M254.8 35.5h0M254.8 43.2h0M253.4 48.3h0M253.4 34h0M250.7 45.8h0M249.3 59.2h0M247.9 24.5h0M246.5 55.5h0M246.5 44.2h0M243.8 38.8h0M243.8 56h0M243.8 41.3h0M243.8 52.1h0M242.4 58.4h0M241 53.9h0M239.6 55h0M239.6 59.6h0M238.2 39.5h0M238.2 57.8h0M236.9 52.6h0M235.5 51.9h0M235.5 55h0M234.1 51.3h0M232.7 55.8h0M232.7 36.3h0M230 32.2h0M227.2 44.4h0M225.8 29.2h0M223.1 46.2h0M221.7 56.1h0M221.7 44.2h0M220.3 65.2h0M218.9 45.5h0M218.9 51.8h0M214.8 49.3h0M214.8 53.8h0M214.8 55h0M214.8 59.8h0M214.8 69.1h0M213.4 64h0M213.4 57.7h0M209.3 53h0M207.9 60.4h0M207.9 72.7h0M206.5 57.7h0M205.1 66.4h0M201 54.6h0M199.6 60.8h0M199.6 58.9h0M195.5 79h0M195.5 65.2h0M195.5 45.5h0M195.5 69.8h0M191.3 73.4h0M191.3 67.6h0M187.2 65.6h0M187.2 72h0M185.8 61.8h0M184.4 68.4h0M184.4 64h0M181.7 96.6h0M181.7 49.5h0M177.5 91.6h0M177.5 34.4h0M166.5 79h0M165.1 84.4h0M163.7 67.6h0M152.7 101.4h0M132 116.4h0M86.4 71.5h0M290.7 30.9h0M283.8 37.3h0M283.8 23.4h0M275.5 39.3h0M270 44.4h0M268.6 38.8h0M268.6 36.7h0M265.8 44.8h0M264.5 32.5h0M263.1 34.6h0M261.7 46.4h0M261.7 39.2h0M261.7 25.4h0M260.3 41.2h0M258.9 36.8h0M258.9 34.6h0M257.6 45.9h0M256.2 45.8h0M254.8 37.7h0M253.4 49.5h0M253.4 51.3h0M252 52.6h0M250.7 46.4h0M250.7 39.2h0M249.3 53.4h0M249.3 38.1h0M247.9 36.8h0M247.9 42.6h0M247.9 41.2h0M246.5 39.6h0M246.5 38.8h0M245.1 53.8h0M243.8 53.5h0M243.8 56h0M241 37.7h0M238.2 52.2h0M235.5 49.5h0M235.5 67.3h0M234.1 33.6h0M234.1 37.9h0M232.7 47.5h0M232.7 46h0M232.7 52.9h0M230 53.5h0M230 42h0M228.6 57.6h0M227.2 49.9h0M227.2 60.1h0M225.8 35.5h0M224.4 52.9h0M224.4 46.6h0M221.7 47.8h0M218.9 67.9h0M217.5 67.6h0M217.5 43.9h0M213.4 51.3h0M212 64.9h0M207.9 64.3h0M205.1 59.8h0M201 55.4h0M199.6 62.9h0M195.5 57.7h0M195.5 58.6h0M194.1 42.7h0M194.1 80.1h0M194.1 62.7h0M192.7 59.8h0M188.6 81.9h0M185.8 67.1h0M185.8 58.6h0M185.8 56.6h0M184.4 80.9h0M183 87.7h0M177.5 50.1h0M177.5 55.4h0M173.4 68.4h0M169.2 94.8h0M167.9 80.3h0M161 64.4h0M161 69.5h0M159.6 37.2h0M158.2 66.5h0M151.3 96.3h0M138.9 96.8h0M138.9 41.1h0M120.9 93.3h0M300.3 21.9h0M297.6 30.6h0M289.3 27.5h0M282.4 26.5h0M275.5 31.4h0M271.4 29.3h0M271.4 39.3h0M268.6 13.9h0M265.8 39.7h0M263.1 23.5h0M260.3 46h0M260.3 45.9h0M257.6 30h0M253.4 45.9h0M253.4 38.4h0M253.4 48.3h0M252 42.8h0M252 43h0M250.7 49.5h0M250.7 47.6h0M250.7 51.1h0M247.9 31.4h0M247.9 51.4h0M245.1 52.2h0M243.8 49.5h0M241 43.2h0M238.2 57h0M238.2 59.2h0M236.9 53.4h0M236.9 55.5h0M235.5 45.9h0M235.5 55.8h0M235.5 33.4h0M235.5 61.6h0M235.5 58.6h0M234.1 40.8h0M234.1 55.4h0M234.1 58.9h0M230 61.2h0M228.6 47.1h0M228.6 50.1h0M228.6 55.3h0M227.2 32.6h0M225.8 66.8h0M225.8 47.4h0M220.3 42.6h0M220.3 52.2h0M220.3 53.9h0M218.9 62.7h0M217.5 41.7h0M217.5 52.1h0M216.2 59.8h0M213.4 62.8h0M212 57h0M210.6 55.5h0M209.3 35.3h0M207.9 58.1h0M207.9 67.2h0M207.9 67.5h0M202.4 54.9h0M202.4 48.9h0M202.4 49.9h0M202.4 52.5h0M201 73.2h0M201 74.7h0M198.2 76.2h0M198.2 66h0M198.2 37.7h0M198.2 76.7h0M195.5 57.6h0M195.5 73.9h0M192.7 72.2h0M188.6 59.8h0M184.4 69.5h0M183 57.7h0M183 85.6h0M177.5 85.3h0M177.5 89.3h0M176.1 38.8h0M176.1 96.7h0M174.8 84h0M170.6 77.5h0M166.5 89.2h0M141.6 101.9h0M109.9 63.6h0M286.5 38.8h0M286.5 37.6h0M283.8 35.3h0M282.4 43.1h0M279.6 36.8h0M279.6 32.2h0M276.9 46h0M270 33.3h0M270 38.3h0M268.6 41.5h0M268.6 36.7h0M267.2 37.5h0M265.8 42h0M264.5 42.4h0M261.7 28.8h0M261.7 52.6h0M260.3 46.7h0M260.3 48.3h0M256.2 37.1h0M254.8 31.2h0M254.8 38h0M253.4 50.6h0M250.7 46.6h0M246.5 51.3h0M246.5 48.2h0M245.1 45.1h0M245.1 40.1h0M243.8 39.2h0M243.8 49.5h0M242.4 37.6h0M242.4 40.8h0M239.6 46h0M238.2 54.5h0M238.2 46.4h0M236.9 54.5h0M236.9 39.6h0M236.9 41.2h0M235.5 50.6h0M235.5 46.6h0M235.5 43.5h0M232.7 43.4h0M230 66.7h0M228.6 37.7h0M228.6 62.9h0M225.8 38.3h0M225.8 50.5h0M224.4 61h0M223.1 44.4h0M223.1 51h0M221.7 38h0M221.7 47h0M218.9 57.6h0M218.9 68.1h0M218.9 51.5h0M217.5 43.5h0M216.2 57.3h0M216.2 48.2h0M213.4 32.1h0M210.6 63.7h0M209.3 53.7h0M207.9 77.1h0M207.9 48.2h0M206.5 57.6h0M203.7 65.2h0M201 58.1h0M198.2 70.3h0M195.5 91.9h0M194.1 68.7h0M194.1 58.9h0M192.7 93.9h0M192.7 68.1h0M191.3 86.5h0M191.3 50.3h0M185.8 95.5h0M184.4 61h0M181.7 86.5h0M177.5 91.5h0M176.1 51.1h0M170.6 91.6h0M166.5 65.3h0M147.2 79h0M145.8 75.8h0M144.4 28.8h0M137.5 73.9h0M93.3 125.9h0M283.8 29.8h0M279.6 34.4h0M278.3 36.4h0M276.9 37.3h0M272.7 39.3h0M271.4 45.1h0M270 28.5h0M270 49h0M267.2 47.5h0M264.5 48.4h0M264.5 34.4h0M263.1 50.6h0M263.1 35.9h0M263.1 31.3h0M263.1 44.6h0M261.7 33.7h0M261.7 47.8h0M261.7 37.1h0M260.3 38.8h0M258.9 40.7h0M258.9 38.8h0M257.6 47.6h0M256.2 47.2h0M256.2 49.8h0M254.8 26.1h0M254.8 51.5h0M252 50.2h0M250.7 47.4h0M250.7 38h0M249.3 42h0M247.9 55h0M246.5 46.2h0M245.1 41.6h0M245.1 50.3h0M243.8 36h0M242.4 61h0M241 60.9h0M238.2 51.8h0M235.5 38.1h0M234.1 54.5h0M234.1 50.7h0M232.7 35h0M230 59.2h0M230 49.8h0M225.8 58.4h0M223.1 69.2h0M223.1 60.6h0M220.3 57.8h0M220.3 65.3h0M220.3 38h0M218.9 66.9h0M218.9 61.3h0M218.9 59.7h0M218.9 52.7h0M217.5 62h0M210.6 60h0M209.3 66.1h0M209.3 65.6h0M209.3 56.4h0M207.9 67.9h0M206.5 63.6h0M206.5 58.4h0M206.5 72.4h0M203.7 71.5h0M202.4 58.9h0M202.4 67.7h0M201 60.8h0M201 55.7h0M196.8 77.8h0M196.8 53.3h0M195.5 55.5h0M192.7 49.7h0M191.3 78.2h0M188.6 88.9h0M187.2 81.5h0M184.4 77.4h0M184.4 68.4h0M177.5 76.3h0M172 97.5h0M161 79h0M152.7 82.2h0M148.5 48.6h0M147.2 86.9h0M138.9 107.7h0M137.5 81h0M122.3 56.6h0M285.2 21.1h0M282.4 31.2h0M278.3 36.4h0M275.5 48.3h0M272.7 39.9h0M271.4 36.3h0M268.6 19.8h0M264.5 34h0M263.1 43.5h0M261.7 49.4h0M258.9 39.5h0M257.6 40.3h0M254.8 40.9h0M253.4 45.5h0M253.4 48.3h0M253.4 48h0M249.3 42.6h0M249.3 50.6h0M249.3 34.4h0M249.3 51.3h0M249.3 30.1h0M249.3 45.9h0M247.9 40.9h0M247.9 34.1h0M246.5 34.9h0M245.1 54.6h0M243.8 56.6h0M242.4 54.9h0M242.4 43.2h0M241 49.9h0M241 47.9h0M239.6 55.5h0M238.2 31.4h0M238.2 42.4h0M235.5 41.7h0M235.5 44.3h0M235.5 59.3h0M234.1 63.1h0M234.1 49.3h0M231.3 42.8h0M228.6 65.6h0M228.6 44.8h0M227.2 46.7h0M227.2 39.9h0M227.2 58.4h0M225.8 49.5h0M224.4 49h0M224.4 58.1h0M224.4 35.9h0M224.4 38.1h0M223.1 47h0M221.7 64.7h0M221.7 54.2h0M220.3 59.7h0M218.9 53h0M218.9 53h0M217.5 51.5h0M217.5 61h0M217.5 54.2h0M216.2 65.1h0M216.2 58.1h0M216.2 51.4h0M214.8 60.8h0M214.8 49.5h0M213.4 58.4h0M212 67.7h0M212 58h0M210.6 67.9h0M206.5 58.2h0M206.5 31.2h0M203.7 57.3h0M201 44.7h0M199.6 79.9h0M198.2 86.5h0M192.7 52.5h0M189.9 81.7h0M188.6 79h0M180.3 77.5h0M178.9 73h0M178.9 78.3h0M177.5 80.1h0M166.5 85h0M165.1 94.1h0M152.7 79h0M148.5 87h0M140.3 86.9h0M281 35.7h0M279.6 21.1h0M271.4 35.2h0M271.4 38.5h0M271.4 27.8h0M270 37.9h0M265.8 39.7h0M264.5 39.7h0M263.1 45.8h0M258.9 42.8h0M256.2 43.8h0M256.2 30h0M254.8 39.6h0M253.4 40.5h0M253.4 40.7h0M250.7 39.3h0M247.9 53.8h0M247.9 49h0M246.5 40.7h0M245.1 36h0M245.1 54.9h0M242.4 53h0M242.4 48.7h0M241 46h0M241 40h0M241 37.7h0M238.2 52.6h0M236.9 50.3h0M236.9 36h0M234.1 64.5h0M234.1 57.4h0M232.7 50.7h0M232.7 63.7h0M232.7 39.6h0M232.7 50.5h0M230 27.3h0M230 44.4h0M227.2 40.5h0M227.2 59.8h0M227.2 71.4h0M225.8 67.6h0M224.4 51.4h0M223.1 57.7h0M223.1 42.4h0M221.7 34.8h0M220.3 63.9h0M220.3 60.2h0M220.3 58.5h0M220.3 34.4h0M214.8 43.4h0M213.4 74.8h0M212 64.3h0M210.6 58.6h0M210.6 51.1h0M209.3 57.4h0M207.9 61.3h0M207.9 43.2h0M206.5 76.6h0M206.5 68.8h0M205.1 56.6h0M205.1 69h0M203.7 57.4h0M203.7 43h0M201 70.4h0M199.6 70.6h0M199.6 80.5h0M198.2 61.3h0M196.8 65.9h0M195.5 63.6h0M192.7 80.1h0M191.3 60.9h0M189.9 41.1h0M189.9 72.3h0M187.2 32.1h0M187.2 75.4h0M183 80.2h0M183 71.2h0M181.7 76.2h0M162.3 93.6h0M162.3 89.2h0M152.7 102.2h0M148.5 65.6h0M147.2 86.5h0M147.2 97.2h0M129.2 87.2h0M122.3 61.3h0M296.2 34.6h0M292.1 38.7h0M290.7 32.2h0M282.4 27.8h0M281 26.2h0M278.3 39.6h0M272.7 33.3h0M270 26.5h0M268.6 23.1h0M265.8 30.2h0M264.5 32.5h0M260.3 35h0M260.3 39.6h0M258.9 47h0M258.9 25.4h0M256.2 40.3h0M256.2 38.3h0M256.2 28.5h0M252 52.2h0M252 17.4h0M247.9 43.8h0M247.9 49.1h0M245.1 48.9h0M243.8 42.7h0M243.8 36.5h0M242.4 44.3h0M242.4 45h0M241 59.3h0M241 41.1h0M241 38h0M239.6 48.3h0M238.2 48.4h0M238.2 39.6h0M234.1 51.8h0M232.7 54.7h0M231.3 67.3h0M231.3 45.9h0M230 55h0M230 59.4h0M230 41.1h0M228.6 73.6h0M225.8 64.3h0M225.8 58h0M223.1 58.6h0M223.1 65.1h0M221.7 54.6h0M221.7 59.4h0M221.7 47h0M220.3 59.2h0M220.3 42.7h0M220.3 40.7h0M218.9 57.3h0M218.9 57.3h0M217.5 57.4h0M214.8 52.2h0M214.8 54.2h0M214.8 80.3h0M214.8 48.9h0M213.4 78.2h0M210.6 54.1h0M210.6 67.5h0M209.3 54.3h0M203.7 85.6h0M203.7 51.3h0M199.6 65.9h0M195.5 69.5h0M194.1 69.1h0M192.7 56.2h0M189.9 71.6h0M187.2 77.8h0M185.8 77.9h0M180.3 76.9h0M176.1 31.2h0M176.1 74.7h0M170.6 72.2h0M166.5 76.7h0M161 92.4h0M161 77.3h0M159.6 34.4h0M158.2 77.1h0M133.4 77h0M133.4 83.8h0M123.7 69.5h0M119.6 94.4h0M93.3 73h0M289.3 35.6h0M279.6 19.8h0M279.6 43h0M278.3 34.2h0M278.3 16.3h0M276.9 34.5h0M276.9 38.5h0M272.7 34.5h0M264.5 36.4h0M264.5 43.9h0M261.7 35.5h0M261.7 42.6h0M258.9 50.5h0M256.2 26.7h0M254.8 38h0M253.4 33.3h0M253.4 38.5h0M247.9 40.8h0M246.5 50.2h0M246.5 54.1h0M245.1 49.9h0M245.1 42h0M243.8 56.2h0M243.8 53.8h0M242.4 45.5h0M242.4 38.8h0M242.4 34.8h0M238.2 36.5h0M238.2 52.2h0M238.2 35.6h0M236.9 33h0M236.9 51.1h0M236.9 49.4h0M234.1 40.4h0M234.1 45.5h0M234.1 59.6h0M234.1 69.2h0M232.7 42.6h0M231.3 39.6h0M230 55.3h0M230 62.9h0M228.6 32.5h0M227.2 57.4h0M227.2 50.6h0M225.8 69.6h0M224.4 63.2h0M223.1 65.5h0M223.1 51h0M221.7 58.2h0M220.3 44.6h0M220.3 51.3h0M218.9 51.1h0M217.5 61.8h0M212 59.8h0M212 66h0M212 65.2h0M212 53h0M210.6 57.7h0M210.6 57.4h0M209.3 62.7h0M205.1 47.9h0M205.1 75.2h0M203.7 50.7h0M203.7 31.8h0M203.7 71.4h0M201 63.3h0M201 70h0M199.6 70h0M199.6 60.5h0M196.8 49.8h0M192.7 67.2h0M191.3 68.7h0M189.9 66.4h0M188.6 76.7h0M188.6 83.8h0M185.8 64.8h0M183 45.5h0M180.3 58.1h0M176.1 79h0M174.8 66.9h0M170.6 71.5h0M169.2 88.1h0M161 88.5h0M159.6 96.8h0M149.9 58.6h0M132 107.3h0M286.5 33.2h0M281 36.7h0M281 32.8h0M279.6 26.9h0M275.5 32.9h0M268.6 36h0M265.8 34.4h0M264.5 40.4h0M263.1 36.7h0M263.1 50.5h0M261.7 37.5h0M261.7 43h0M260.3 49h0M256.2 55h0M254.8 47.6h0M253.4 46.7h0M250.7 43.2h0M249.3 40.5h0M249.3 30h0M246.5 46.8h0M246.5 40.5h0M246.5 34.4h0M243.8 44h0M242.4 45.1h0M241 34.6h0M239.6 37.3h0M236.9 52.3h0M236.9 46.3h0M235.5 52.7h0M235.5 47.6h0M235.5 36.8h0M234.1 61.8h0M234.1 26.2h0M232.7 49.1h0M231.3 57.3h0M231.3 51h0M230 39.5h0M228.6 59h0M228.6 51.1h0M228.6 32.9h0M224.4 46h0M224.4 49.7h0M223.1 54.9h0M221.7 52.7h0M221.7 54.6h0M220.3 62.5h0M220.3 40.4h0M218.9 21h0M216.2 58.1h0M213.4 48h0M210.6 63.7h0M209.3 63.5h0M207.9 61.2h0M207.9 51.5h0M207.9 61.3h0M206.5 58h0M206.5 56.1h0M206.5 60.8h0M205.1 60h0M203.7 64.4h0M203.7 72.3h0M203.7 49.9h0M203.7 51.8h0M201 53.3h0M198.2 65.6h0M195.5 79h0M195.5 71.1h0M194.1 79h0M192.7 65.6h0M188.6 62h0M187.2 60.5h0M184.4 76.3h0M184.4 47.8h0M181.7 77.9h0M180.3 85.3h0M177.5 87.6h0M169.2 85h0M169.2 79h0M163.7 73.5h0M155.4 85h0M151.3 85.4h0M116.8 96.4h0M107.1 63.6h0M85.1 79h0" stroke="#1d4ed8" stroke-width="3.0" stroke-linecap="round" stroke-opacity="0.45" fill="none"/></svg>
+          <figcaption><b>VEX Visualizer, Worlds 2026 archive.</b> TrueSkill rating against match win rate, 856 high school teams with match results.</figcaption>
+        </figure>
         <div class="pillar-content">
           <div class="pillar-card-header">
             <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -693,7 +697,7 @@
             </svg>
             <h3 class="pillar-name">Robotics</h3>
           </div>
-          <p class="pillar-subtitle">Open tools and statistical research for competition robotics, plus space-systems concepts that sit at the edge of robotics and biology.</p>
+          <p class="pillar-subtitle">Software and data analysis for the VEX Robotics Competition, and a completed concept study on NASA spaceflight plant data.</p>
           <div class="pillar-chips">
             <span class="pillar-chip">VEX Visualizer</span>
             <span class="pillar-chip">Override game guide</span>
@@ -705,45 +709,10 @@
       </a>
 
       <a class="pillar-card food" href="https://food.nullsetlabs.org/">
-        <div class="pillar-visual">
-          <svg viewBox="0 0 280 122" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="foodFade" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="currentColor" stop-opacity="0.45"/>
-                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <g transform="translate(0 -18)">
-              <g stroke="#d3cbb9" stroke-width="1" opacity="0.9">
-                <rect x="28" y="44" width="76" height="70" fill="none"/>
-                <line x1="28" y1="68" x2="104" y2="68"/>
-                <line x1="28" y1="91" x2="104" y2="91"/>
-                <line x1="53" y1="44" x2="53" y2="114"/>
-                <line x1="79" y1="44" x2="79" y2="114"/>
-              </g>
-              <circle cx="42" cy="56" r="3" fill="currentColor" opacity="0.85"/>
-              <circle cx="66" cy="58" r="2" fill="currentColor" opacity="0.6"/>
-              <circle cx="92" cy="56" r="2.5" fill="currentColor" opacity="0.7"/>
-              <circle cx="42" cy="78" r="4" fill="currentColor"/>
-              <circle cx="66" cy="80" r="2.5" fill="currentColor" opacity="0.7"/>
-              <circle cx="92" cy="80" r="2" fill="currentColor" opacity="0.55"/>
-              <circle cx="42" cy="102" r="2.5" fill="currentColor" opacity="0.6"/>
-              <circle cx="66" cy="102" r="3" fill="currentColor" opacity="0.85"/>
-              <circle cx="92" cy="102" r="2" fill="currentColor" opacity="0.55"/>
-              <g transform="translate(160 80)">
-                <path d="M -22 22 C -22 -8, 0 -26, 22 -22 C 26 0, 8 22, -22 22 Z" fill="url(#foodFade)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-                <line x1="-22" y1="22" x2="22" y2="-22" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-              </g>
-              <g fill="currentColor">
-                <rect x="208" y="92" width="8" height="22" opacity="0.4"/>
-                <rect x="222" y="80" width="8" height="34" opacity="0.55"/>
-                <rect x="236" y="64" width="8" height="50" opacity="0.75"/>
-                <rect x="250" y="74" width="8" height="40" opacity="0.6"/>
-              </g>
-              <line x1="204" y1="114" x2="262" y2="114" stroke="#d3cbb9" stroke-width="1"/>
-            </g>
-          </svg>
-        </div>
+        <figure class="project-figure">
+          <svg class="fig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart of pounds received and distributed per month in the synthetic sample workbook, May 2025 to April 2026." font-family="JetBrains Mono, ui-monospace, monospace"><line x1="40" y1="146" x2="300" y2="146" stroke="#e0d9ca" stroke-width="0.8"/><text x="35" y="149" text-anchor="end" font-size="9.5" fill="#55534c">0</text><line x1="40" y1="87.2" x2="300" y2="87.2" stroke="#e0d9ca" stroke-width="0.8"/><text x="35" y="90.2" text-anchor="end" font-size="9.5" fill="#55534c">5k</text><line x1="40" y1="28.4" x2="300" y2="28.4" stroke="#e0d9ca" stroke-width="0.8"/><text x="35" y="31.4" text-anchor="end" font-size="9.5" fill="#55534c">10k</text><text x="63.6" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Jun 2025</text><text x="134.5" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Sep 2025</text><text x="205.5" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Dec 2025</text><text x="276.4" y="158" text-anchor="middle" font-size="9.5" fill="#55534c">Mar 2026</text><line x1="40" y1="146" x2="300" y2="146" stroke="#cfc6b2" stroke-width="1"/><text x="9" y="82.0" transform="rotate(-90 9 82.0)" text-anchor="middle" font-size="9.5" fill="#55534c">Pounds per month</text><path class="draw" d="M40 51.3 L63.6 73.4 L87.3 88 L110.9 92.5 L134.5 84.1 L158.2 118.4 L181.8 68.3 L205.5 27.5 L229.1 82.7 L252.7 72.4 L276.4 102.4 L300 38.4" fill="none" stroke="#8a6a2f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path class="pts" d="M40 51.3h0M63.6 73.4h0M87.3 88h0M110.9 92.5h0M134.5 84.1h0M158.2 118.4h0M181.8 68.3h0M205.5 27.5h0M229.1 82.7h0M252.7 72.4h0M276.4 102.4h0M300 38.4h0" stroke="#8a6a2f" stroke-width="4" stroke-linecap="round" stroke-opacity="1" fill="none"/><path class="draw" d="M40 133.1 L63.6 128 L87.3 107.7 L110.9 104.2 L134.5 113 L158.2 120 L181.8 96.5 L205.5 100.6 L229.1 130.3 L252.7 103.9 L276.4 119.5 L300 127" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path class="pts" d="M40 133.1h0M63.6 128h0M87.3 107.7h0M110.9 104.2h0M134.5 113h0M158.2 120h0M181.8 96.5h0M205.5 100.6h0M229.1 130.3h0M252.7 103.9h0M276.4 119.5h0M300 127h0" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-opacity="1" fill="none"/><g font-size="9.5" fill="#55534c"><line x1="40" y1="7" x2="52" y2="7" stroke="#8a6a2f" stroke-width="2"/><text x="56" y="10">Received</text><line x1="104" y1="7" x2="116" y2="7" stroke="#1d4ed8" stroke-width="2"/><text x="120" y="10">Distributed</text></g></svg>
+          <figcaption><b>Pantry Dashboard, synthetic sample workbook.</b> Pounds received and distributed per month, May 2025 to April 2026.</figcaption>
+        </figure>
         <div class="pillar-content">
           <div class="pillar-card-header">
             <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -752,7 +721,7 @@
             </svg>
             <h3 class="pillar-name">Food Systems and Access</h3>
           </div>
-          <p class="pillar-subtitle">Research and tools for nutritional quality, community food systems, and the economics of food access.</p>
+          <p class="pillar-subtitle">Research and software on food bank operations, access to food, and nutritional quality ratings.</p>
           <div class="pillar-chips">
             <span class="pillar-chip">Pantry Dashboard</span>
             <span class="pillar-chip">NutriScan</span>
@@ -765,67 +734,69 @@
     </div>
   </section>
 
-  <section id="status" class="block">
-    <div class="section-label">Current status</div>
-    <h2 class="section-title">Applications and current status</h2>
-    <div class="status-grid">
-
-      <a class="status-card robo" href="https://vex.nullsetlabs.org/visualizer/">
-        <div class="status-top"><h3 class="status-name">VEX Visualizer</h3><span class="chip chip-live">Live</span></div>
-        <p class="status-heading">Season results from official data</p>
-        <p class="status-body">Event results, team records, skills standings and World Championship qualifiers for the 2026-2027 VEX V5 Robotics Competition, from official VEX Events data. Signature events update every 30 minutes while they run; other events update twice a week. The Worlds 2026 dashboard (866 high school teams) is kept as an archive.</p>
-        <span class="status-more">Open the visualizer</span>
-      </a>
-
-      <a class="status-card food" href="https://nullsetlabs.org/foodbank-dashboard/">
-        <div class="status-top"><h3 class="status-name">Pantry Dashboard</h3><span class="chip chip-live">Live</span></div>
-        <p class="status-heading">Food bank records as operational views</p>
-        <p class="status-body">The dashboard reads a food bank's intake spreadsheet in any layout and builds views for the monthly overview, departments, donors, distribution and trends. It is free to use and includes a synthetic sample workbook.</p>
-        <span class="status-more">Open the dashboard</span>
-      </a>
-
-      <a class="status-card food" href="https://food.nullsetlabs.org/nutriscan/">
-        <div class="status-top"><h3 class="status-name">NutriScan</h3><span class="chip chip-prep">In Preparation</span></div>
-        <p class="status-heading">Three published nutrition ratings, applied together</p>
-        <p class="status-body">A nutritional quality classifier for Indian and global foods, built on Nutri-Score, the NOVA processing scale and the UK FSA traffic-light system.</p>
-        <span class="status-more">Project page</span>
-      </a>
-
-      <a class="status-card robo" href="https://robotics.nullsetlabs.org/leaf-link/">
-        <div class="status-top"><h3 class="status-name">LEAF-Link</h3><span class="chip chip-done">Completed</span></div>
-        <p class="status-heading">A concept study on spaceflight plant data</p>
-        <p class="status-body">In NASA study OSD-37, plant strain explained more of the gene-expression data than spaceflight, yet flight and ground samples were told apart for 55 of 56 samples held out in turn. Independent research by Arjun, completed October 2026.</p>
-        <span class="status-more">Results and code</span>
-      </a>
-
+  <section id="status" class="block reveal">
+    <div class="section-label">Status</div>
+    <h2 class="section-title">Project status</h2>
+    <div class="status-wrap">
+      <table class="status-table">
+        <thead><tr><th scope="col">Project and status</th><th scope="col">Data</th><th scope="col">Updates and versions</th></tr></thead>
+        <tbody class="robo">
+          <tr class="group"><th colspan="3" scope="colgroup">Robotics</th></tr>
+          <tr>
+            <td><a href="https://vex.nullsetlabs.org/visualizer/">VEX Visualizer</a><div class="st-chip"><span class="chip chip-live">Live</span></div></td>
+            <td data-label="Data">Official VEX Events data, 2026-2027 season</td>
+            <td data-label="Updates">Signature events every 30 minutes while they run; other events on Mondays and Thursdays</td>
+          </tr>
+          <tr>
+            <td><a href="https://vex.nullsetlabs.org/visualizer/worlds-2026/">Worlds 2026 dashboard</a><div class="st-chip"><span class="chip chip-archive">Archive</span></div></td>
+            <td data-label="Data">866 high school teams, 2026 VEX World Championship</td>
+            <td data-label="Updates">Kept as an archive since October 2026</td>
+          </tr>
+          <tr>
+            <td><a href="https://robotics.nullsetlabs.org/leaf-link/">LEAF-Link</a><div class="st-chip"><span class="chip chip-done">Completed</span></div></td>
+            <td data-label="Data">NASA OSDR study OSD-37 and a growth-chamber simulation</td>
+            <td data-label="Updates">v1.1, October 3, 2026; analysis code published</td>
+          </tr>
+        </tbody>
+        <tbody class="food">
+          <tr class="group"><th colspan="3" scope="colgroup">Food Systems and Access</th></tr>
+          <tr>
+            <td><a href="https://nullsetlabs.org/foodbank-dashboard/">Pantry Dashboard</a><div class="st-chip"><span class="chip chip-live">Live</span></div></td>
+            <td data-label="Data">A spreadsheet supplied by the user, processed in the browser</td>
+            <td data-label="Updates">v1.0, May 2026</td>
+          </tr>
+          <tr>
+            <td><a href="https://food.nullsetlabs.org/nutriscan/">NutriScan</a><div class="st-chip"><span class="chip chip-prep">In Preparation</span></div></td>
+            <td data-label="Data">Public food composition databases</td>
+            <td data-label="Updates">No public release yet</td>
+          </tr>
+          <tr>
+            <td><a href="https://food.nullsetlabs.org/community-food-bank/">Community Food Bank Efficiency</a><div class="st-chip"><span class="chip chip-prep">In Preparation</span></div></td>
+            <td data-label="Data">Intake and distribution records from local food banks</td>
+            <td data-label="Updates">Write-up in preparation</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section id="about" class="block">
+  <section id="about" class="block reveal">
     <div class="about-card">
       <div class="about-inner">
         <div class="section-label">About</div>
         <h2 class="section-title">About the lab</h2>
         <div class="about-body">
-          <p>Null Set Labs is a <strong>youth-led research lab</strong>. The lab is computational and analytical rather than a wet bench. Its work lives in open-source tools, statistical analysis, and research developed toward publication.</p>
-          <p>Active research at the lab spans two areas:</p>
+          <p>Null Set Labs is a <strong>youth-led research lab</strong>. Its work is computational: software, statistical analysis of public and partner data, and written reports of methods and results.</p>
+          <p>The work is organized in two research areas:</p>
           <ul class="about-areas">
-            <li><strong>Robotics.</strong> Open-source tools and statistical research for the VEX competition ecosystem, including the VEX Visualizer season tracker and its Worlds 2026 archive, and LEAF-Link, a completed concept study on plant-stress data for NASA's LEAF lunar payload.</li>
-            <li><strong>Food Systems and Access.</strong> Research and tools spanning nutritional quality classification, community food bank operations, and economic disparities in food access. Public deliverables include the Pantry Dashboard.</li>
+            <li><strong>Robotics.</strong> The VEX Visualizer season tracker for the VEX V5 Robotics Competition and its Worlds 2026 archive, and LEAF-Link, a completed concept study on NASA spaceflight plant data for the LEAF lunar payload.</li>
+            <li><strong>Food Systems and Access.</strong> The Pantry Dashboard for food bank intake records, NutriScan, a nutritional quality classifier (in preparation), and the Community Food Bank Efficiency project on food bank operations (in preparation).</li>
           </ul>
-        </div>
-        <div class="how-block">
-          <div class="how-label">How the lab works</div>
-          <ul class="how-list">
-            <li><strong>Statistics serves the question.</strong> It runs through both research areas rather than living as a separate one, and is shaped by what each project actually needs to answer.</li>
-            <li><strong>Small and deliberate.</strong> New research areas appear only when work exists to justify them.</li>
-            <li><strong>Grounded in published methods.</strong> The lab borrows from established literature before inventing, and cites the work it builds on.</li>
-            <li><strong>Open by default.</strong> Tools are released with their methodology visible. Research is co-authored with the faculty it is built with.</li>
-          </ul>
+          <p>Source code for the released software is public at <a href="https://github.com/nullsetlabs">github.com/nullsetlabs</a>.</p>
         </div>
         <div class="about-arjun">
           <div class="about-arjun-label">About Arjun</div>
-          <p class="about-arjun-body">Arjun is a high-school student and the founder of Null Set Labs. He builds tools when he wants to understand a system more deeply, and he collaborates with university faculty to take that work toward publication. His interests sit at the intersection of mathematics, robotics, and applied data science.</p>
+          <p class="about-arjun-body">Arjun is a high-school student and the founder of Null Set Labs. His work covers mathematics, robotics and applied data analysis.</p>
         </div>
       </div>
     </div>
@@ -856,7 +827,7 @@
       <ul>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#research">Research areas</a></li>
-        <li><a href="#status">Current status</a></li>
+        <li><a href="#status">Project status</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="https://robotics.nullsetlabs.org">Robotics</a></li>
         <li><a href="https://food.nullsetlabs.org">Food Systems and Access</a></li>
@@ -935,6 +906,17 @@
   })();
 </script>
 
+<script>
+  (function () {
+    window.nslReveal = true;
+    if (!document.documentElement.classList.contains('motion')) return;
+    document.querySelectorAll('.fig .draw').forEach(function (p) { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  })();
+</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "82b918117e0f4097976fe36f36df9edb"}'></script><!-- End Cloudflare Web Analytics -->
 
 </body>

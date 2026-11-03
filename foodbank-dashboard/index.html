@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nullsetlabs.org/foodbank-dashboard/">
 <meta property="og:title" content="Pantry Dashboard, Null Set Labs">
-<meta property="og:description" content="A browser-based dashboard for food bank operations. Upload an intake spreadsheet and see monthly totals, donor concentration, distribution, and trends. Data stays on your device.">
+<meta property="og:description" content="Browser-based dashboard for food bank intake records: monthly totals, donor concentration, distribution and trends. The file is processed in the browser and is not uploaded.">
 <meta property="og:image" content="https://nullsetlabs.org/foodbank-dashboard/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,11 +27,11 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pantry Dashboard, Null Set Labs">
-<meta name="twitter:description" content="A browser-based dashboard for food bank operations. Data stays on your device.">
+<meta name="twitter:description" content="Browser-based dashboard for food bank intake records. The file is processed in the browser and is not uploaded.">
 <meta name="twitter:image" content="https://nullsetlabs.org/foodbank-dashboard/og-preview.png">
 
 <!-- General Meta -->
-<meta name="description" content="Pantry Dashboard. A browser-based, audience-aware dashboard for food bank intake and distribution data. The public deliverable of the Community Food Bank Efficiency Project at Null Set Labs.">
+<meta name="description" content="Pantry Dashboard: a browser-based dashboard for food bank intake and distribution records. It reads an .xlsx, .xls or .csv file in the browser and builds monthly, department, donor, distribution and trend views. Public software of the Community Food Bank Efficiency Project at Null Set Labs.">
 <meta name="author" content="Null Set Labs">
 <link rel="canonical" href="https://nullsetlabs.org/foodbank-dashboard/">
 <meta name="robots" content="index, follow">
@@ -1440,9 +1440,9 @@
 <!-- ============ HERO ============ -->
 <section id="heroSection">
   <div class="hero">
-    <div class="hero-label">Open tool for food banks</div>
-    <h1>A dashboard for your food bank.</h1>
-    <p class="hero-lead">Upload your intake spreadsheet, in any layout, and the page builds an operational dashboard around it: monthly totals, donor concentration, distribution, and trends. Filter by department or date. Switch the audience setting to share with donors, board, or the public without exposing sensitive fields.</p>
+    <div class="hero-label">Food Systems and Access</div>
+    <h1>Pantry Dashboard</h1>
+    <p class="hero-lead">Reads a food bank intake spreadsheet in any column layout and builds monthly totals, department and donor summaries, distribution and trend views. Views can be filtered by department or date, and an audience setting hides sensitive fields for board, donor or public use.</p>
   </div>
 
   <div class="upload-wrap">
@@ -1451,7 +1451,7 @@
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div class="dropzone-title">Drop your intake file here, or click to choose</div>
-      <div class="dropzone-sub">Wide-sparse layouts welcome. Departments only fill in their columns; the dashboard handles the rest.</div>
+      <div class="dropzone-sub">Wide, sparse layouts are supported: blank cells are read as not applicable.</div>
       <div class="dropzone-formats">.xlsx &middot; .xls &middot; .csv</div>
       <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none">
     </label>
@@ -1471,15 +1471,15 @@
         <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div class="privacy-banner-text">
-        <strong>Your data never leaves this browser.</strong> The page parses your file locally in JavaScript. No server upload. No analytics that touch your rows. Donor names and household counts stay on your device. Close the tab and the file is gone.
+        <strong>The file is not uploaded.</strong> It is parsed in this browser tab with SheetJS. Google Analytics records page visits; file contents are not sent. Closing the tab discards the data.
       </div>
     </div>
   </div>
 
   <div class="hero-features">
     <div class="hero-feature">
-      <div class="hero-feature-label">Audience-aware</div>
-      <div class="hero-feature-text">One toggle changes what is visible: staff, board, donors, or public.</div>
+      <div class="hero-feature-label">Audience setting</div>
+      <div class="hero-feature-text">Staff, board, donors or public: controls which views and fields are shown.</div>
     </div>
     <div class="hero-feature">
       <div class="hero-feature-label">Wide-sparse</div>
@@ -1567,19 +1567,19 @@
       <button class="modal-close" id="aboutClose" aria-label="Close">&times;</button>
       <h2 class="modal-title" id="aboutTitle">About the Pantry Dashboard</h2>
       <div class="modal-body">
-        <p>Pantry Dashboard is a browser-based, audience-aware dashboard for food bank operations. The project grew out of a data analysis support engagement with a local Pennsylvania food bank, and is generic enough that any food bank with a similar intake spreadsheet can adopt it. <strong>For research and exploratory purposes only.</strong> Not a substitute for operational decision-making without independent verification.</p>
+        <p>Pantry Dashboard is a browser-based dashboard for food bank intake and distribution records. It was developed from data analysis work with a local Pennsylvania food bank and reads any spreadsheet with a similar intake layout. <strong>For research and exploratory purposes only.</strong> Not a substitute for operational decision-making without independent verification.</p>
 
         <div class="modal-section-label">How it works</div>
-        <p>You drop your intake file onto the page. The dashboard auto-detects which columns are dates, departments, donors, recipient sites, pounds, and households. Wide-sparse data is handled by design: each department fills only its columns, and empty cells are treated as not-applicable rather than missing.</p>
+        <p>Drop an intake file onto the page. The dashboard detects which columns hold dates, departments, donors, recipient sites, pounds and households. In a wide, sparse layout each department fills only its own columns; blank cells are treated as not applicable rather than missing.</p>
 
         <div class="modal-section-label">Audience layering</div>
-        <p>One toggle switches between four audience modes: Internal staff, Board and executive, Donors, and Public. Each mode shows or hides specific views and fields. The board view drops row-level data and emphasizes trend lines. The donor view emphasizes intake and aggregated impact. The public view aggregates everything and removes donor names entirely.</p>
+        <p>The audience setting has four modes: internal staff, board and executive, donors, and public. Each mode shows or hides specific views and fields. The board view drops row-level data and shows trends. The donor view shows intake and aggregate totals. The public view shows aggregates only and removes donor names.</p>
 
         <div class="modal-section-label">Privacy</div>
-        <p><strong>Your file never leaves your browser.</strong> Parsing happens in JavaScript on your device. There is no server upload, no account, and no analytics that touch the contents of your data. Close the tab and the file is gone.</p>
+        <p>The file is parsed in JavaScript on this device and is not uploaded. There is no account. Google Analytics records page visits; file contents are not sent. Closing the tab discards the data.</p>
 
         <div class="modal-section-label">Built by</div>
-        <p>Null Set Labs, a youth-led research lab. The dashboard is part of the lab's <em>Open</em> track: tools released as a public good. See <a href="https://nullsetlabs.org/">nullsetlabs.org</a>.</p>
+        <p>Null Set Labs, a youth-led research lab, as part of the <a href="https://food.nullsetlabs.org/community-food-bank/">Community Food Bank Efficiency Project</a>. See <a href="https://nullsetlabs.org/">nullsetlabs.org</a>.</p>
 
         <div class="modal-section-label">Source and license</div>
         <p>Pantry Dashboard is free to use, and its source is public under CC BY-NC 4.0 (non-commercial use). Source: <a href="https://github.com/nullsetlabs/nullsetlabs-umbrella/tree/main/foodbank-dashboard" target="_blank" rel="noopener">github.com/nullsetlabs/nullsetlabs-umbrella</a>.</p>
