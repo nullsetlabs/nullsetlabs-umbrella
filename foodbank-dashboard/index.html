@@ -35,7 +35,7 @@
 <meta name="author" content="Null Set Labs">
 <link rel="canonical" href="https://nullsetlabs.org/foodbank-dashboard/">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#f4f1ea">
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="https://nullsetlabs.org/brand-assets/favicons/favicon.svg">
@@ -47,27 +47,27 @@
 <style>
 
   :root {
-    --bg: #0a0a0f;
-    --surface: #15151d;
-    --surface-2: #1d1d27;
-    --border: #26262f;
-    --border-strong: #353541;
-    --text: #ededeb;
-    --text-dim: #8a8a92;
-    --text-dimmer: #5e5e66;
-    --accent: #c19a5b;
-    --accent-bright: #d4b076;
-    --accent-soft: rgba(193, 154, 91, 0.12);
-    --accent-border: rgba(193, 154, 91, 0.28);
-    --brand-blue: #3b82f6;
-    --live: #4ade80;
-    --live-bg: rgba(74, 222, 128, 0.12);
-    --progress: #fbbf24;
-    --progress-bg: rgba(251, 191, 36, 0.12);
-    --soon: #8a8a92;
-    --soon-bg: rgba(138, 138, 146, 0.12);
-    --danger: #f87171;
-    --danger-bg: rgba(248, 113, 113, 0.12);
+    --bg: #f4f1ea;
+    --surface: #fbf9f4;
+    --surface-2: #efeadf;
+    --border: #e0d9ca;
+    --border-strong: #cfc6b2;
+    --text: #1a1a22;
+    --text-dim: #55534c;
+    --text-dimmer: #6a675e;
+    --accent: #7a5d29;
+    --accent-bright: #6e5426;
+    --accent-soft: rgba(128, 98, 44, 0.09);
+    --accent-border: rgba(128, 98, 44, 0.32);
+    --brand-blue: #1d4ed8;
+    --live: #1a7340;
+    --live-bg: rgba(26, 115, 64, 0.10);
+    --progress: #865404;
+    --progress-bg: rgba(143, 90, 6, 0.10);
+    --soon: #6a675e;
+    --soon-bg: rgba(106, 103, 94, 0.10);
+    --danger: #b91c1c;
+    --danger-bg: rgba(185, 28, 28, 0.08);
     --max-width: 1320px;
     --max-text: 680px;
   }
@@ -94,7 +94,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(10, 10, 15, 0.85);
+    background: rgba(244, 241, 234, 0.9);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -672,7 +672,7 @@
     font-size: 12px;
     font-family: inherit;
     padding: 6px 8px;
-    color-scheme: dark;
+    color-scheme: light;
   }
   .filter-date:focus {
     outline: 2px solid var(--accent);
@@ -1097,7 +1097,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(10, 10, 15, 0.78);
+    background: rgba(26, 26, 34, 0.45);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     z-index: 100;
@@ -2457,7 +2457,7 @@ function renderOverview(main, rows) {
     const labels = keys.map(k => fmtMonth(k + '-01'));
     const data = keys.map(k => sumCol(groups[k], poundsIn));
     drawLineChart(card.canvas, 'monthly_in', labels, [
-      { label: 'Pounds received', data, color: '#c19a5b' },
+      { label: 'Pounds received', data, color: '#8a6a2f' },
     ]);
   }
 
@@ -2468,8 +2468,8 @@ function renderOverview(main, rows) {
     const inData = keys.map(k => sumCol(groups[k], poundsIn));
     const outData = keys.map(k => sumCol(groups[k], poundsOut));
     drawBarChart(card.canvas, 'in_vs_out', labels, [
-      { label: 'Received', data: inData, color: '#c19a5b' },
-      { label: 'Distributed', data: outData, color: '#3b82f6' },
+      { label: 'Received', data: inData, color: '#8a6a2f' },
+      { label: 'Distributed', data: outData, color: '#2563eb' },
     ]);
   }
 }
@@ -2520,8 +2520,8 @@ function buildChartCard(title, id, subtitle, fullWidth = false) {
 
 /* ---------- CHART DRAWING ------------------------------------------- */
 const CHART_PALETTE = [
-  '#c19a5b', '#3b82f6', '#4ade80', '#fbbf24', '#f87171',
-  '#a78bfa', '#22d3ee', '#f472b6', '#facc15', '#94a3b8',
+  '#8a6a2f', '#2563eb', '#166534', '#d97706', '#b91c1c',
+  '#7c3aed', '#0891b2', '#be185d', '#b7810a', '#475569',
 ];
 
 const baseChartOpts = () => ({
@@ -2529,14 +2529,14 @@ const baseChartOpts = () => ({
   maintainAspectRatio: false,
   plugins: {
     legend: {
-      labels: { color: '#ededeb', font: { family: 'Inter, sans-serif', size: 12 }, boxWidth: 12, boxHeight: 12 },
+      labels: { color: '#1a1a22', font: { family: 'Inter, sans-serif', size: 12 }, boxWidth: 12, boxHeight: 12 },
       position: 'bottom',
     },
     tooltip: {
-      backgroundColor: '#1d1d27',
-      titleColor: '#ededeb',
-      bodyColor: '#ededeb',
-      borderColor: '#353541',
+      backgroundColor: '#fbf9f4',
+      titleColor: '#1a1a22',
+      bodyColor: '#1a1a22',
+      borderColor: '#cfc6b2',
       borderWidth: 1,
       padding: 10,
       titleFont: { family: 'Inter, sans-serif', size: 13, weight: '600' },
@@ -2545,12 +2545,12 @@ const baseChartOpts = () => ({
   },
   scales: {
     x: {
-      ticks: { color: '#8a8a92', font: { family: 'JetBrains Mono, monospace', size: 10 }, maxRotation: 50, minRotation: 0 },
-      grid: { color: 'rgba(38,38,47,0.6)' },
+      ticks: { color: '#55534c', font: { family: 'JetBrains Mono, monospace', size: 10 }, maxRotation: 50, minRotation: 0 },
+      grid: { color: 'rgba(207,198,178,0.6)' },
     },
     y: {
-      ticks: { color: '#8a8a92', font: { family: 'JetBrains Mono, monospace', size: 10 } },
-      grid: { color: 'rgba(38,38,47,0.6)' },
+      ticks: { color: '#55534c', font: { family: 'JetBrains Mono, monospace', size: 10 } },
+      grid: { color: 'rgba(207,198,178,0.6)' },
       beginAtZero: true,
     },
   },
@@ -2563,7 +2563,7 @@ function drawLineChart(canvas, id, labels, series) {
     data: s.data,
     borderColor: s.color || CHART_PALETTE[i % CHART_PALETTE.length],
     backgroundColor: (s.color || CHART_PALETTE[i % CHART_PALETTE.length]) + '22',
-    fill: true,
+    fill: series.length === 1,
     tension: 0.3,
     borderWidth: 2,
     pointRadius: 3,
@@ -2604,7 +2604,7 @@ function drawDoughnut(canvas, id, labels, data) {
       datasets: [{
         data,
         backgroundColor: labels.map((_, i) => CHART_PALETTE[i % CHART_PALETTE.length]),
-        borderColor: '#15151d',
+        borderColor: '#fbf9f4',
         borderWidth: 2,
       }],
     },
@@ -2615,7 +2615,7 @@ function drawDoughnut(canvas, id, labels, data) {
       plugins: {
         legend: {
           position: 'right',
-          labels: { color: '#ededeb', font: { family: 'Inter, sans-serif', size: 12 }, boxWidth: 12, boxHeight: 12 },
+          labels: { color: '#1a1a22', font: { family: 'Inter, sans-serif', size: 12 }, boxWidth: 12, boxHeight: 12 },
         },
         tooltip: baseChartOpts().plugins.tooltip,
       },
@@ -2626,13 +2626,13 @@ function drawDoughnut(canvas, id, labels, data) {
 function exportChartPng(id, title) {
   const chart = state.charts[id];
   if (!chart) return showToast('Chart not available.');
-  // Render onto a backed canvas with dark background for export.
+  // Render onto a backed canvas with the page background for export.
   const src = chart.canvas;
   const out = document.createElement('canvas');
   out.width = src.width;
   out.height = src.height;
   const ctx = out.getContext('2d');
-  ctx.fillStyle = '#0a0a0f';
+  ctx.fillStyle = '#fbf9f4';
   ctx.fillRect(0, 0, out.width, out.height);
   ctx.drawImage(src, 0, 0);
   out.toBlob((blob) => {
@@ -2706,14 +2706,14 @@ function renderDepartments(main, rows) {
     grid.appendChild(card.card);
     const labels = depts;
     const data = depts.map(d => sumCol(grouped[d], poundsIn));
-    drawBarChart(card.canvas, 'dept_in', labels, [{ label: 'Pounds received', data, color: '#c19a5b' }], { horizontal: true });
+    drawBarChart(card.canvas, 'dept_in', labels, [{ label: 'Pounds received', data, color: '#8a6a2f' }], { horizontal: true });
   }
   if (poundsOut) {
     const card = buildChartCard('Pounds distributed by department', 'dept_out', 'Filtered period total');
     grid.appendChild(card.card);
     const labels = depts;
     const data = depts.map(d => sumCol(grouped[d], poundsOut));
-    drawBarChart(card.canvas, 'dept_out', labels, [{ label: 'Pounds distributed', data, color: '#3b82f6' }], { horizontal: true });
+    drawBarChart(card.canvas, 'dept_out', labels, [{ label: 'Pounds distributed', data, color: '#2563eb' }], { horizontal: true });
   }
 
   // Department mix doughnut.
@@ -2837,7 +2837,7 @@ function renderDonors(main, rows) {
     grid.appendChild(card.card);
     const labels = donors.slice(0, 10).map((d, i) => cfg.anonymizeDonors ? anonymizeDonor(d.name, i) : d.name);
     const data = donors.slice(0, 10).map(d => d.pounds);
-    drawBarChart(card.canvas, 'top_donors', labels, [{ label: 'Pounds', data, color: '#c19a5b' }], { horizontal: true });
+    drawBarChart(card.canvas, 'top_donors', labels, [{ label: 'Pounds', data, color: '#8a6a2f' }], { horizontal: true });
   }
 
   if (donorTypeCol && !cfg.hideCharts.includes('donor_type_mix')) {
@@ -2899,7 +2899,7 @@ function renderDistribution(main, rows) {
     const sorted = Object.entries(grouped).sort((a, b) => sumCol(b[1], poundsOut) - sumCol(a[1], poundsOut));
     const labels = sorted.map(s => s[0]);
     const data = sorted.map(s => sumCol(s[1], poundsOut));
-    drawBarChart(card.canvas, 'site_distribution', labels, [{ label: 'Pounds', data, color: '#3b82f6' }], { horizontal: true });
+    drawBarChart(card.canvas, 'site_distribution', labels, [{ label: 'Pounds', data, color: '#2563eb' }], { horizontal: true });
   }
 
   if (siteCol && hhCol) {
@@ -2909,7 +2909,7 @@ function renderDistribution(main, rows) {
     const sorted = Object.entries(grouped).sort((a, b) => sumCol(b[1], hhCol) - sumCol(a[1], hhCol));
     const labels = sorted.map(s => s[0]);
     const data = sorted.map(s => sumCol(s[1], hhCol));
-    drawBarChart(card.canvas, 'site_hh', labels, [{ label: 'Households', data, color: '#4ade80' }], { horizontal: true });
+    drawBarChart(card.canvas, 'site_hh', labels, [{ label: 'Households', data, color: '#166534' }], { horizontal: true });
   }
 
   if (dateCol && poundsOut) {
@@ -2920,7 +2920,7 @@ function renderDistribution(main, rows) {
     const keys = sortedMonthKeys(monthly);
     const labels = keys.map(k => fmtMonth(k + '-01'));
     const data = keys.map(k => sumCol(monthly[k], poundsOut));
-    drawLineChart(card.canvas, 'dist_time', labels, [{ label: 'Pounds distributed', data, color: '#3b82f6' }]);
+    drawLineChart(card.canvas, 'dist_time', labels, [{ label: 'Pounds distributed', data, color: '#2563eb' }]);
   }
 
   if (dateCol && poundsIn && poundsOut) {
@@ -2934,7 +2934,7 @@ function renderDistribution(main, rows) {
     const inData = keys.map(k => sumCol(monthlyIn[k] || [], poundsIn));
     const outData = keys.map(k => sumCol(monthlyOut[k] || [], poundsOut));
     const gap = inData.map((v, i) => v - outData[i]);
-    drawBarChart(card.canvas, 'dist_gap', labels, [{ label: 'Gap (received - distributed)', data: gap, color: '#fbbf24' }]);
+    drawBarChart(card.canvas, 'dist_gap', labels, [{ label: 'Gap (received - distributed)', data: gap, color: '#d97706' }]);
   }
 }
 
@@ -2974,9 +2974,9 @@ function renderTrends(main, rows) {
     grid.appendChild(card.card);
     const raw = keys.map(k => sumCol(monthly[k], poundsIn));
     drawLineChart(card.canvas, 'roll_in', labels, [
-      { label: 'Monthly', data: raw, color: '#5e5e66' },
-      { label: '3-month mean', data: rolling(raw, 3), color: '#c19a5b' },
-      { label: '6-month mean', data: rolling(raw, 6), color: '#3b82f6' },
+      { label: 'Monthly', data: raw, color: '#a39e92' },
+      { label: '3-month mean', data: rolling(raw, 3), color: '#8a6a2f' },
+      { label: '6-month mean', data: rolling(raw, 6), color: '#2563eb' },
     ]);
   }
 
@@ -2986,9 +2986,9 @@ function renderTrends(main, rows) {
     grid.appendChild(card.card);
     const raw = keys.map(k => sumCol(monthly[k], poundsOut));
     drawLineChart(card.canvas, 'roll_out', labels, [
-      { label: 'Monthly', data: raw, color: '#5e5e66' },
-      { label: '3-month mean', data: rolling(raw, 3), color: '#c19a5b' },
-      { label: '6-month mean', data: rolling(raw, 6), color: '#3b82f6' },
+      { label: 'Monthly', data: raw, color: '#a39e92' },
+      { label: '3-month mean', data: rolling(raw, 3), color: '#8a6a2f' },
+      { label: '6-month mean', data: rolling(raw, 6), color: '#2563eb' },
     ]);
   }
 
@@ -2998,8 +2998,8 @@ function renderTrends(main, rows) {
     grid.appendChild(card.card);
     const raw = keys.map(k => sumCol(monthly[k], hhCol));
     drawLineChart(card.canvas, 'roll_hh', labels, [
-      { label: 'Monthly', data: raw, color: '#5e5e66' },
-      { label: '3-month mean', data: rolling(raw, 3), color: '#4ade80' },
+      { label: 'Monthly', data: raw, color: '#a39e92' },
+      { label: '3-month mean', data: rolling(raw, 3), color: '#166534' },
     ]);
   }
 
@@ -3103,14 +3103,14 @@ function renderCompare(main, rows) {
     grid2.appendChild(card.card);
     const labels = [fmtMonth(prevKey + '-01'), fmtMonth(lastKey + '-01'), fmtMonth(yoyKey + '-01')];
     const data = [sumCol(prevGroup, poundsIn), sumCol(lastGroup, poundsIn), sumCol(yoyGroup, poundsIn)];
-    drawBarChart(card.canvas, 'compare_in', labels, [{ label: 'Pounds received', data, color: '#c19a5b' }]);
+    drawBarChart(card.canvas, 'compare_in', labels, [{ label: 'Pounds received', data, color: '#8a6a2f' }]);
   }
   if (poundsOut) {
     const card = buildChartCard('Pounds distributed: this month, last month, year ago', 'compare_out', '');
     grid2.appendChild(card.card);
     const labels = [fmtMonth(prevKey + '-01'), fmtMonth(lastKey + '-01'), fmtMonth(yoyKey + '-01')];
     const data = [sumCol(prevGroup, poundsOut), sumCol(lastGroup, poundsOut), sumCol(yoyGroup, poundsOut)];
-    drawBarChart(card.canvas, 'compare_out', labels, [{ label: 'Pounds distributed', data, color: '#3b82f6' }]);
+    drawBarChart(card.canvas, 'compare_out', labels, [{ label: 'Pounds distributed', data, color: '#2563eb' }]);
   }
 }
 
