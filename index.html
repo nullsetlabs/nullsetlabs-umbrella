@@ -160,6 +160,7 @@
   .chip-prep { --c: var(--progress); }
   .chip-archive { --c: var(--soon); }
   .chip-done { --c: var(--accent-bright); }
+  .chip-preprint { --c: #1d4ed8; }
 
   /* Research areas: one card per area, with its projects grouped inside it */
   .area-list { display: grid; gap: 24px; }
@@ -468,7 +469,7 @@
             <h3 class="area-name" id="area-robo">Robotics and Automation</h3>
             <a class="area-site" href="https://robotics.nullsetlabs.org/">robotics.nullsetlabs.org <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
           </div>
-          <p class="area-scope">Software and data analysis for competition robotics, and research on robot sensor data and control.</p>
+          <p class="area-scope">Software and data analysis for competition robotics, and research on robot sensor data and control, including a concept study for NASA's LEAF lunar plant payload.</p>
 
           <div class="sub">
             <h4 class="sub-name">Competition robotics</h4>
@@ -531,13 +532,13 @@
           <div class="sub">
             <h4 class="sub-name">Sensing, control and data analysis</h4>
             <ul class="items">
-              <li>
+              <li class="feature">
             <a class="pi" href="https://robotics.nullsetlabs.org/leaf-link/">
               <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 14c0-3 2.5-5 6.5-5 0 3-2.5 5-6.5 5z"/></svg></span>
               <span>
                 <span class="pi-top"><span class="pi-name">LEAF-Link</span><span class="chip chip-done">Completed</span></span>
-                <span class="pi-desc">Concept study on spaceflight plant data for NASA's LEAF lunar payload</span>
-                <span class="pi-meta">NASA OSDR study OSD-37 and a growth-chamber control simulation. v1.1, October 3, 2026; analysis code published.</span>
+                <span class="pi-desc">Concept study for NASA's LEAF lunar plant payload under Artemis. Gene expression labeled flight and ground samples correctly for 55 of 56 held-out samples, and a growth-chamber control model showed the controller has to be tuned for sensor delay.</span>
+                <span class="pi-meta">NASA OSDR study OSD-37 (International Space Station). v1.1, October 3, 2026; analysis code published.</span>
               </span>
             </a>
               </li>
@@ -571,6 +572,16 @@
 
           <div class="sub">
             <ul class="items">
+              <li>
+            <a class="pi" href="https://food.nullsetlabs.org/round-trip-access/">
+              <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></span>
+              <span>
+                <span class="pi-top"><span class="pi-name">Round-trip food access from affordable housing</span><span class="chip chip-preprint">Preprint</span></span>
+                <span class="pi-desc">Whether residents of affordable housing who walk or take the bus can reach a food pantry while it is open</span>
+                <span class="pi-meta">Chester County preprint, November 2026; four-county follow-up under review. Data and code on Zenodo.</span>
+              </span>
+            </a>
+              </li>
               <li>
             <a class="pi" href="https://nullsetlabs.org/foodbank-dashboard/">
               <span class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
@@ -618,6 +629,10 @@
     <div class="section-label">Updates</div>
     <h2 class="section-title">Releases and changes</h2>
     <ol class="updates-list panel">
+      <li><a href="https://food.nullsetlabs.org/round-trip-access/"><time datetime="2026-12">Dec 2026</time><span class="u-food">Oral presentation registered for the Pennsylvania Junior Academy of Science, Region 1A, February 27, 2027<span class="sr-only"> (Food Systems and Access)</span></span></a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.24447024"><time datetime="2026-11">Nov 2026</time><span class="u-food">Data and code for the four-county food access study released on Zenodo (v1.0)<span class="sr-only"> (Food Systems and Access)</span></span></a></li>
+      <li><a href="https://food.nullsetlabs.org/round-trip-access/"><time datetime="2026-11">Nov 2026</time><span class="u-food">Four-county food access study submitted to <i>Papers in Applied Geography</i><span class="sr-only"> (Food Systems and Access)</span></span></a></li>
+      <li><a href="https://doi.org/10.20944/preprints202611.0482.v1"><time datetime="2026-11">Nov 2026</time><span class="u-food">Preprint posted: round-trip food access from affordable housing in Chester County<span class="sr-only"> (Food Systems and Access)</span></span></a></li>
       <li><a href="https://vex.nullsetlabs.org/visualizer/"><time datetime="2026-11">Nov 2026</time><span class="u-robo">VEX Visualizer lists registered teams for upcoming events and adds a History tab of 2024-2025 and 2025-2026 awards<span class="sr-only"> (Robotics and Automation)</span></span></a></li>
       <li><a href="https://robotics.nullsetlabs.org/leaf-link/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">LEAF-Link concept study completed; results and code published<span class="sr-only"> (Robotics and Automation)</span></span></a></li>
       <li><a href="https://vex.nullsetlabs.org/visualizer/"><time datetime="2026-10">Oct 2026</time><span class="u-robo">VEX Visualizer switched to the <span class="nw">2026-2027</span> Override season<span class="sr-only"> (Robotics and Automation)</span></span></a></li>
